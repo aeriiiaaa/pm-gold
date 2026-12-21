@@ -41,9 +41,10 @@
   /* три полоски */
   .burger {
     display: flex; flex-direction: column; justify-content: center; gap: calc(var(--t) * 8);
-    width: calc(var(--t) * 30); height: calc(var(--t) * 42);
-    padding: 0; border: 0; background: none; cursor: pointer;
-    color: inherit; pointer-events: auto;
+    width: max(36px, calc(var(--t) * 48)); height: max(36px, calc(var(--t) * 48));
+    padding: 8px; border: 0; border-radius: 50%;
+    background: rgba(255,255,255,.94); box-shadow: 0 1px 6px rgba(0,0,0,.24);
+    cursor: pointer; color: var(--gold); pointer-events: auto;
   }
   .burger span { display: block; height: max(2px, calc(var(--t) * 2)); background: currentColor; }
   .burger:focus-visible { outline: 1px solid currentColor; outline-offset: calc(var(--t) * 4); }
@@ -385,7 +386,7 @@
   .menu__end, .header__info { gap: calc(var(--m) * 30); }
   .menu .btn, .header .btn, .menu__end .btn { width: calc(var(--m) * 101); height: calc(var(--m) * 32); }
   .menu .btn::after, .header .btn::after { font-size: calc(var(--m) * 13); }
-  .burger { width: calc(var(--m) * 25); height: calc(var(--m) * 32); gap: calc(var(--m) * 7); }
+  .burger { width: max(36px, calc(var(--m) * 36)); height: max(36px, calc(var(--m) * 36)); gap: calc(var(--m) * 6); }
   .nav-full__close { width: calc(var(--m) * 25); height: calc(var(--m) * 32); }
   .nav-full__links { margin-top: calc(var(--m) * 60); gap: calc(var(--m) * 10); }
   .nav-full__links a { font-size: calc(var(--m) * 30); }
