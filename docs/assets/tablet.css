@@ -108,7 +108,7 @@
 @media (max-width: 1099px) {
   .menu__end { display: flex; }
   /* внутренние страницы: меню прячется при прокрутке вниз */
-  .menu.is-hidden .burger { opacity: 0; pointer-events: none; }
+  .menu.is-hidden .burger { opacity: 1; pointer-events: auto; }
   .menu.is-hidden:focus-within .burger { opacity: 1; pointer-events: auto; }
   /* главная: верхнее меню и копия над цитатой */
   html.home .menu .burger { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
