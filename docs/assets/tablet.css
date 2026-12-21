@@ -45,7 +45,7 @@
     padding: 0; border: 0; background: none; cursor: pointer;
     color: inherit; pointer-events: auto;
   }
-  .burger span { display: block; height: max(1px, calc(var(--t) * 1.2)); background: currentColor; }
+  .burger span { display: block; height: max(2px, calc(var(--t) * 2)); background: currentColor; }
   .burger:focus-visible { outline: 1px solid currentColor; outline-offset: calc(var(--t) * 4); }
   .burger, .header .burger, .menu .burger, .menu.is-over .burger { color: var(--gold); }   /* полоски золотые, как кнопка */
 
