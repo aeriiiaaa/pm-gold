@@ -1,1 +1,2180 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Запись к Елене · PM GOLD</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet"/><script defer="defer" src="index.js"></script><link href="index.css" rel="stylesheet"></head><body><main class="page"><div id="booking"></div></main></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RM Gold by Elena Tkachenko</title>
+  <meta name="claude:search" content="Лендинг студии перманентного макияжа RM Gold by Elena Tkachenko: первый экран с видео, цитата основательницы, «О студии», «Забота в каждой детали» с листающимися при прокрутке фото, «Наша философия» и видео, тёмный блок «Направления студии» с прайсом и обучением. Ниже — «Более 500 клиенток» с круглыми фото и кнопкой записи и «Портфолио», где фото до и после сами сменяют друг друга, и тёмный блок «Наши преимущества» с тремя фото и пунктами, которые подсвечиваются по очереди, и «Наши ценности», где фото листаются при прокрутке, а пункты справа раскрываются, и белый блок «О мастере» с фото Елены Ткаченко, кнопкой записи и табами «Опыт и достижения» и «Профессиональный путь», FAQ с раскрывающимися вопросами и чёрный подвал с меню, логотипом по центру и контактами. Золотая, белая и чёрная палитра, салон красоты.">
+  <style>
+/* ---------- Шрифты ---------- */
+@font-face {
+  font-family: "Cousine";
+  src: url("assets/fonts/fonts-01.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cousine";
+  src: url("assets/fonts/fonts-02.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Знак рубля: в Cousine его нет, поэтому ₽ нарисован отдельно в том же стиле (подключается только для ₽) */
+@font-face {
+  font-family: "Cousine";
+  src: url("assets/fonts/fonts-03.ttf") format("truetype");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+20BD;
+}
+/* TT Ramillas (вариативный, ось веса 200–900). Для слов используем 300 = Light. */
+@font-face {
+  font-family: "Ramillas";
+  src: url("assets/fonts/fonts-04.woff2") format("woff2");
+  font-weight: 200 900; font-display: swap;
+}
+/* Запасной шрифт для заголовочных слов */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/fonts-05.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/fonts-06.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Переменные ---------- */
+:root {
+  --gold: #A48A56;
+  --white: #fff;
+  --u: calc(100vw / 1440);      /* 1u = 1px макета (ширина макета 1440) */
+  --page-pad: calc(var(--u) * 20);   /* отступ слева/справа/сверху */
+  --bw: max(1px, calc(var(--u) * 1)); /* толщина рамки кнопки */
+  --col: calc(var(--u) * 118.333);    /* шаг сетки: 12 колонок, поля 20, gutter 20 */
+  --quote-left: calc(var(--u) * (20 + 158 + 79));  /* фото (20+158) + 79 до текста */
+  --font-ui: "Cousine", "Courier New", monospace;
+  --font-display: "Ramillas", "Cormorant Garamond", Georgia, serif;
+}
+
+/* ---------- База ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #fff;
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+address { font-style: normal; }
+
+/* ---------- Первый экран ---------- */
+.hero {
+  position: relative;
+  z-index: 30;                 /* выше меню (20): меню уходит под край видео и аккуратно выходит из-под него */
+  width: 100%;
+  aspect-ratio: 1440 / 905;    /* макет: 1440 × 905 */
+  overflow: hidden;
+  background: #000;
+}
+.hero__video {
+  position: absolute; top: -2px; left: -2px;   /* на 2px шире рамки: без светлых полосок по краям в Safari */
+  width: calc(100% + 4px); height: calc(100% + 4px);
+  object-fit: cover;
+}
+.hero__overlay {
+  position: absolute; inset: 0;
+  background: rgba(0, 0, 0, 0.02);   /* чёрный, opacity 2% */
+  pointer-events: none;
+}
+
+/* ---------- Шапка ---------- */
+.header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--page-pad);
+}
+.header__logo { display: block; flex: none; }
+.header__logo img { display: block; width: calc(var(--u) * 167); height: calc(var(--u) * 91); }
+
+.header__info {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--u) * 66);                   /* от адреса до кнопки */
+}
+.header__contacts {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--u) * 83);                   /* между номером и адресом */
+}
+.header__phone,
+.header__address {
+  font-size: calc(var(--u) * 16);
+  line-height: calc(var(--u) * 18);
+  color: var(--white);
+  white-space: nowrap;
+}
+.header__address {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--u) * 13);                   /* между значком и адресом */
+}
+.header__pin { display: block; width: calc(var(--u) * 14); height: calc(var(--u) * 21); margin-top: calc(var(--u) * 1); }
+/* мягкая тень у белых букв в шапке — как у пунктов меню над фото в «Услугах»: читается и на светлых кадрах видео */
+.header__phone, .header__address { text-shadow: 0 0 calc(var(--u) * 116) rgba(0, 0, 0, 0.77); }   /* как у «Улучшать. Вдохновлять. Удивлять.»: очень широкая и поэтому едва заметная */
+.header__pin { filter: drop-shadow(0 0 calc(var(--u) * 116) rgba(0, 0, 0, 0.77)); }
+
+/* Кнопка: ободок и текст золотые, внутри прозрачно.
+   При наведении — заливка золотом, а текст «вырезан» (виден фон). */
+.btn {
+  display: block;
+  flex: none;
+  width: calc(var(--u) * 139); height: calc(var(--u) * 41);
+  border: var(--bw) solid var(--gold);
+  cursor: pointer;
+  position: relative;
+}
+.btn__svg {
+  position: absolute;
+  /* компенсируем 1px рамки, чтобы svg лежал ровно внутри */
+  top: calc(var(--bw) * -1); left: calc(var(--bw) * -1);
+  width: calc(100% + var(--bw) * 2);
+  height: calc(100% + var(--bw) * 2);
+  display: block;
+  overflow: visible;
+}
+.btn__text {
+  font-family: var(--font-ui);
+  font-size: 16px;   /* внутри svg: масштабируется вместе с кнопкой */
+}
+.btn__fill  { fill: var(--gold); opacity: 0; transition: opacity .3s ease; }
+.btn__label { fill: var(--gold); transition: opacity .3s ease; }
+.btn:hover .btn__fill,
+.btn:focus-visible .btn__fill  { opacity: 1; }
+.btn:hover .btn__label,
+.btn:focus-visible .btn__label { opacity: 0; }
+.btn:focus-visible { outline: 1px solid var(--white); outline-offset: calc(var(--u) * 3); }
+
+/* ---------- Слова на экране ---------- */
+.hero__words {
+  position: absolute;
+  left: var(--page-pad); right: var(--page-pad);
+  top: calc(var(--u) * 437);        /* отступ слов от верха экрана */
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* среднее слово ровно по центру */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: normal;
+  color: var(--white);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hero__words span:first-child { justify-self: start; }
+.hero__words span:last-child  { justify-self: end; }
+.hero__words span {
+  /* drop shadow под каждым словом: чёрный 77%, размытие 116 */
+  text-shadow: 0 0 calc(var(--u) * 116) rgba(0, 0, 0, 0.77);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn__fill, .btn__label { transition: none; }
+}
+
+/* ---------- Меню (появляется после первого экрана) ---------- */
+.menu {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  height: calc(var(--u) * 115);
+  padding: var(--page-pad);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* меню ровно по центру экрана */
+  align-items: start;
+  /* меню лежит под видео первого экрана; пока страница в самом верху — выключено */
+  visibility: hidden;
+  /* сама полоса меню не ловит клики: когда меню спрятано, всё под ним нажимается.
+     Клики ловят только видимые пункты, логотип, кнопка и белая подложка */
+  pointer-events: none;
+}
+
+/* Меню — две части:
+   • Копия над цитатой (.menu--dock) — обычная часть страницы, едет вместе с ней (браузер, без отставаний).
+     Листаем вниз от первого экрана — она мягко выпадает из-под края видео и остаётся на месте.
+   • Верхнее меню (fixed) — только при прокрутке вверх, когда место над цитатой уже ушло за экран;
+     пункты сразу, подложка проявляется за 0.2 с (как на reome.com). Листаем вниз или стоим — его нет. */
+.menu::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: -1;                           /* под логотипом и пунктами, но над страницей */
+  background: #fff;
+}
+.menu::before,
+.menu .header__logo,
+.menu .menu__nav,
+.menu .menu__btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.menu::before { transition: opacity 0s, background-color .3s; }
+.menu.is-shown::before,
+.menu.is-shown .header__logo,
+.menu.is-shown .menu__nav,
+.menu.is-shown .menu__btn,
+.menu:focus-within::before,
+.menu:focus-within .header__logo,
+.menu:focus-within .menu__nav,
+.menu:focus-within .menu__btn {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .06s linear;
+}
+.menu.is-shown::before,
+.menu:focus-within::before { transition: opacity .2s ease-out, background-color .3s; }
+.menu.is-visible { visibility: visible; }
+/* смена «копия ↔ верхнее меню» — мгновенно, они стоят в одном и том же месте */
+.menu.is-jump::before,
+.menu.is-jump .header__logo,
+.menu.is-jump .menu__nav,
+.menu.is-jump .menu__btn { transition: none !important; }
+
+/* копия над цитатой: спрятана за краем видео (видео выше по слоям) и выпадает вниз */
+.menu.menu--dock {
+  position: absolute;
+  z-index: 1;
+  visibility: visible;
+}
+.menu--dock::before,
+.menu--dock .header__logo,
+.menu--dock .menu__nav,
+.menu--dock .menu__btn {
+  opacity: 1;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.menu--dock.is-dropped::before,
+.menu--dock.is-dropped .header__logo,
+.menu--dock.is-dropped .menu__nav,
+.menu--dock.is-dropped .menu__btn {
+  transform: none;
+  pointer-events: auto;
+}
+.menu .header__logo { justify-self: start; }
+.menu__btn { justify-self: end; }
+.menu__nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 35);
+  height: calc(var(--u) * 41);       /* по центру кнопки */
+  white-space: nowrap;
+}
+.menu__nav a {
+  font-size: calc(var(--u) * 16);
+  line-height: calc(var(--u) * 18);
+  color: #000;
+}
+.menu__nav a { position: relative; }
+/* Подчёркивание при наведении: просто появляется, без анимации.
+   Линия 1px, как на reome.com: тонкая, цвета текста, ~6px под базовой линией слова. */
+.menu__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--u) * 19.3);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+}
+.menu__nav a:hover::after,
+.menu__nav a:focus-visible::after { opacity: 1; }
+.menu__nav a:focus-visible { outline: none; }
+
+/* ---------- Цитата ---------- */
+.quote {
+  position: relative;
+  background: #fff;
+  min-height: calc(var(--u) * 665);   /* низ подписи (~505) + 160 до следующего блока */
+  color: #000;
+}
+.quote__photo {
+  position: absolute;
+  left: var(--page-pad);
+  top: calc(var(--u) * 275);          /* 115 место под меню + 160 воздуха до цитаты */
+  width: calc(var(--u) * 158);
+  height: calc(var(--u) * 211);
+  object-fit: cover;
+  object-position: 50% 36%;   /* голова доходит до верха кадра */
+  display: block;
+}
+.quote__text {
+  position: absolute;
+  left: var(--quote-left);
+  top: calc(var(--u) * 279);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: calc(var(--u) * 52);
+  color: var(--gold);
+  white-space: nowrap;
+}
+.quote__line { display: block; }
+.quote__line--first { padding-left: calc(var(--u) * 236); }   /* первая строка: 315 от фото (79 + 236) */
+
+.quote__author {
+  position: absolute;
+  left: var(--quote-left);
+  top: calc(var(--u) * 467);
+  color: #000;
+}
+.quote__name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 22);
+  line-height: normal;
+  white-space: nowrap;
+}
+.quote__role {
+  margin: calc(var(--u) * -1) 0 0;   /* gap -1 */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  opacity: .59;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu { transition: none; }
+}
+
+/* ---------- О студии ---------- */
+.about {
+  position: relative;
+  background: #fff;
+  color: #000;
+  height: calc(var(--u) * 760);        /* высота видео */
+}
+.about__intro {
+  position: absolute;
+  left: var(--page-pad); top: 0;
+  width: calc(var(--u) * 453);
+}
+.about__label {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.about__title {
+  margin: calc(var(--u) * 6) 0 0;      /* 6 от «О студии» */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1;
+  white-space: nowrap;
+}
+.about__text,
+.about__cap {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.14;                    /* 114% */
+  letter-spacing: -0.02em;              /* -2% */
+}
+.about__text { margin-top: calc(var(--u) * 36); }   /* от заголовка до текста */
+
+.about__fig {
+  /* Фото с подписью: сначала едет вместе со страницей, а когда верх блока доходит
+     до меню, «залипает» и стоит на месте, пока блок уезжает вверх. Останавливается,
+     когда низ подписи совпадает с низом блока (концом видео). */
+  position: sticky;
+  top: calc(var(--u) * 115);           /* где залипает: под меню */
+  margin: 0 0 0 calc(var(--u) * (20 + 453 + 178));   /* 178 от текстового блока */
+  width: calc(var(--u) * 217);
+}
+.about__pic {
+  width: calc(var(--u) * 217);
+  height: calc(var(--u) * 309);
+  overflow: hidden;
+}
+.about__pic img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.35);              /* приближение: интерьер виден ближе */
+  transform-origin: 50% 62%;
+}
+.about__cap { margin-top: calc(var(--u) * 11); }
+
+.about__video {
+  position: absolute;
+  left: calc(var(--u) * (20 + 453 + 178 + 217 + 20));   /* 20 от фото */
+  top: 0;
+  width: calc(var(--u) * 532);
+  height: calc(var(--u) * 760);
+  overflow: hidden;
+  background: #ddd;
+}
+.about__video video {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);               /* приближение картинки */
+  transform-origin: 50% 50%;
+}
+
+/* ---------- Забота в каждой детали ---------- */
+.care {
+  position: relative;
+  background: #fff;
+  color: #000;
+  margin-top: calc(var(--u) * 160);      /* 160 от видео предыдущего блока */
+}
+.care__title {
+  margin: 0 0 calc(var(--u) * 36);       /* от заголовка до фото */
+  padding-left: var(--page-pad);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1;
+  white-space: nowrap;
+}
+.care__title span { color: var(--gold); }
+
+/* Дорожка прокрутки: пока по ней едем, сцена с фото и списком закреплена */
+/* Закреплённая часть занимает весь экран по высоте, поэтому, пока листаются фото,
+   снизу не выглядывает следующий блок. Точные размеры в пикселях ставит скрипт (place). */
+.care__track {
+  height: calc(100vh + var(--u) * 1500);     /* экран + длина прокрутки 1500 (точно ставит скрипт) */
+}
+.care__pin {
+  position: sticky;
+  top: 0;
+  pointer-events: none;
+}
+.care__stage {
+  position: relative;
+  height: calc(var(--u) * 727);
+  pointer-events: auto;
+}
+.care__photos {
+  position: absolute;
+  left: var(--page-pad); top: 0;
+  width: calc(var(--u) * 690);
+  height: calc(var(--u) * 727);
+  overflow: hidden;
+}
+.care__strip { height: 300%; will-change: transform; backface-visibility: hidden; }
+.care__strip img {
+  display: block;
+  width: 100%;
+  height: calc(100% / 3);
+  object-fit: cover;
+}
+.care__strip img:nth-child(3) { object-fit: contain; background: #fff; }
+
+.care__list {
+  position: absolute;
+  left: calc(var(--u) * (20 + 690 + 99));    /* 99 от фото */
+  top: 0;
+  margin: 0;
+  padding: 0 0 calc(var(--u) * 32);          /* нижний отступ = расстояние между пунктами (32), его читает скрипт */
+  list-style: none;
+}
+/* Пункты стоят друг под другом через transform (его считает скрипт), поэтому смена идёт без раскрывающихся рамок. */
+.care__item {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(var(--u) * (80 + 372));
+  opacity: .19;
+}
+.care__item.is-active { opacity: 1; }
+.care__head {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 80) auto;   /* римская цифра + 68 до названия */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: normal;
+}
+.care__name { white-space: nowrap; }
+.care__bodyin {
+  box-sizing: border-box;
+  width: calc(var(--u) * (80 + 372));
+  padding: calc(var(--u) * 32) 0 0 calc(var(--u) * 80);   /* 32 от названия до текста */
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 10));
+  pointer-events: none;
+}
+.care__item.is-active .care__bodyin {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+/* Плавность включается после первой раскладки, чтобы при загрузке ничего не ездило */
+.care__list.is-ready .care__item {
+  transition: opacity .45s ease, transform .65s cubic-bezier(.3, 0, .2, 1);
+}
+.care__list.is-ready .care__bodyin {
+  transition: opacity .2s ease, transform .2s ease;                          /* старый текст гаснет сразу */
+}
+.care__list.is-ready .care__item.is-active .care__bodyin {
+  transition: opacity .45s ease .12s, transform .6s cubic-bezier(.2, .7, .2, 1) .12s;   /* новый «выпрыгивает» */
+}
+.care__bodyin p {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  opacity: .8;
+}
+
+/* ---------- Наша философия ---------- */
+.philo {
+  display: flex;
+  align-items: flex-start;
+  margin-top: calc(var(--u) * 160);      /* 160 от предыдущего блока */
+  padding: 0 var(--page-pad) calc(var(--u) * 80);   /* 80 до видео */
+  background: #fff;
+  color: #000;
+}
+.philo__label {
+  flex: none;
+  margin: calc(var(--u) * 9) 0 0;        /* верх надписи на уровне первой строки текста */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.philo__text {
+  flex: 1;
+  margin: 0 0 0 calc(var(--u) * 372);    /* «не следование…» — 372 от надписи */
+  text-indent: calc(var(--u) * 316);     /* «Для нас…» — 688 от надписи (372 + 316) */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 35);
+  line-height: 1.18;                     /* 118% */
+}
+.philo__text span { color: var(--gold); }
+/* «Философия» стоит внутри закреплённой части «Заботы»: видна сразу под фото, пока они листаются */
+/* и видео под ней: тоже закреплено, поэтому не подъезжает и не отъезжает, пока листаются фото */
+.care__pin .philo, .care__pin .drop { pointer-events: auto; }
+  /* золотые акценты #A48A56 */
+
+/* ---------- Видео на всю ширину (под философией) ---------- */
+.drop {
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 737);
+  overflow: hidden;
+  background: #e4ded9;   /* тон фона видео */
+}
+/* Видео чуть больше рамки блока: Safari на дробных размерах оставляет по краям
+   светлые полоски в 1px — так их не бывает, а лишнее обрезается overflow: hidden */
+.drop video {
+  position: absolute;
+  top: -2px; left: -2px;
+  width: calc(100% + 4px); height: calc(100% + 4px);
+  display: block;
+  object-fit: cover;
+  transform: translateZ(0);
+}
+
+/* ---------- Направления студии (тёмный блок) ---------- */
+.svc {
+  background: #000;
+  color: #fff;
+  padding: calc(var(--u) * 100) var(--page-pad) calc(var(--u) * 100);   /* 100 от видео; низ: 100 от последнего фото */
+}
+.svc__label {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.svc__title {
+  margin: calc(var(--u) * 6) 0 0;        /* 6 от «Направления студии» */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1.01;                     /* 101% */
+}
+.svc__row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: calc(var(--u) * 60);       /* 60 от заголовка до фото */
+}
+.svc__photo {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 690);
+  height: calc(var(--u) * 813);
+  overflow: hidden;
+  background: #222;
+}
+.svc__photo img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);                  /* фото ч/б */
+}
+/* Цветная заливка поверх фото: появляется только при наведении на «Записаться» */
+.svc__photo::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: rgba(132, 104, 48, .27);   /* #846830, 27% */
+  opacity: 0;
+  transition: opacity .5s cubic-bezier(.4, 0, .2, 1);   /* плавно, но без задержки */
+  pointer-events: none;
+}
+.svc__row.is-tinted .svc__photo::after { opacity: 1; }
+
+.svc__info {
+  flex: 1;
+  margin-left: calc(var(--u) * 257);     /* 257 от фото */
+}
+.svc__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.1;                      /* 110% */
+}
+.svc__text {
+  margin: calc(var(--u) * 32) 0 0;       /* 32 от названия */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  line-height: 1.14;                     /* 114% */
+  letter-spacing: -0.02em;               /* -2% */
+  color: rgba(255, 255, 255, .8);        /* белый 80% */
+}
+.svc__prices {
+  margin: calc(var(--u) * 24) 0 0;       /* 24 от текста до таблички */
+  padding: 0;
+  list-style: none;
+}
+.svc__prices li {
+  display: flex;
+  justify-content: space-between;        /* услуга слева, цена справа */
+  align-items: center;
+  gap: calc(var(--u) * 20);
+  padding: calc(var(--u) * 12) 0;        /* 12 сверху и снизу */
+  border-bottom: 1px solid rgba(255, 255, 255, .34);   /* линия 1px, белая 34% */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  line-height: normal;
+}
+.svc__prices span:last-child { white-space: nowrap; }
+.svc__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--u) * 41);
+  margin-top: calc(var(--u) * 32);       /* 32 от таблички */
+  border: var(--bw) solid #fff;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  color: #fff;
+  text-transform: uppercase;
+  transition: background-color .5s cubic-bezier(.4, 0, .2, 1), color .5s cubic-bezier(.4, 0, .2, 1);
+}
+.svc__btn:hover,
+.svc__btn:focus-visible { background: #fff; color: #000; outline: none; }
+
+/* Второй ряд «Обучение перманенту»: текст слева, фото справа, 60 от предыдущего ряда */
+.svc__row--rev { justify-content: space-between; }
+.svc__row--rev .svc__info {
+  flex: none;
+  width: calc(var(--u) * 453);
+  margin-left: 0;
+}
+.svc__row--rev .svc__text { max-width: calc(var(--u) * 404); }   /* переносы строк как в макете */
+
+/* Меню над тёмным блоком: пункты становятся белыми */
+.menu .menu__nav a { transition: color .3s ease; }
+.menu.menu--dark .menu__nav a { color: #fff; }
+.menu.menu--dark::before { background: #000; }   /* над тёмным блоком подложка чёрная */
+
+@media (prefers-reduced-motion: reduce) {
+  .svc__photo::after, .svc__btn, .menu .menu__nav a, .menu .menu__btn, .menu .menu__nav, .menu .header__logo, .menu::before { transition: none !important; }
+}
+
+/* ---------- Клиентки (белый блок после «Направлений») ---------- */
+.clients {
+  background: #fff;
+  color: #000;
+  padding: calc(var(--u) * 175) var(--page-pad) calc(var(--u) * 100);  /* 175 сверху, 100 от кнопки до конца блока */
+  text-align: center;
+}
+.clients__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 58);
+  line-height: 1.25;                      /* 125% */
+}
+.clients__title span { color: var(--gold); }
+/* Три круга с фото, каждый 100×100, следующий заходит на предыдущий (шаг 72) */
+.clients__faces {
+  display: inline-flex;
+  vertical-align: middle;
+  /* по вертикали −50: круги не раздвигают строку, межстрочный остаётся 125% */
+  margin: calc(var(--u) * -50) calc(var(--u) * 20) calc(var(--u) * -50) calc(var(--u) * 28);   /* 28 от «500», 20 до «клиенток» */
+  transform: translateY(calc(var(--u) * -17));  /* центр кругов на 30 выше базовой линии, как в макете */
+}
+.clients__face {
+  display: block;
+  width: calc(var(--u) * 100);
+  height: calc(var(--u) * 100);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e4ded9;                    /* фон, пока фото грузится */
+}
+.clients__face + .clients__face { margin-left: calc(var(--u) * -28); }   /* 100 − 72 = 28 нахлёст */
+.clients__face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.clients__btn,
+.pf__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 336);
+  height: calc(var(--u) * 47);
+  margin: calc(var(--u) * 40) auto 0;     /* 40 от текста до кнопки */
+  border: var(--bw) solid #000;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  color: #000;
+  transition: background-color .3s ease, color .3s ease;
+}
+.clients__btn:hover,
+.clients__btn:focus-visible,
+.pf__btn:hover,
+.pf__btn:focus-visible { background: #000; color: #fff; outline: none; }
+
+@media (prefers-reduced-motion: reduce) { .clients__btn, .pf__btn, .pf__big img, .pf__pic img, .pf__cap p { transition: none; } }
+
+/* ---------- Портфолио ---------- */
+.pf {
+  background: #fff;
+  color: #000;
+  padding: calc(var(--u) * 100) var(--page-pad);    /* 100 от прошлого блока до «Портфолио», 100 от фото до следующего блока */
+}
+.pf__label {                              /* мелкая подпись: Cousine 12, капс */
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.pf__grid {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--page-pad);                   /* 20 между фото */
+  margin-top: calc(var(--u) * 36);        /* от «Портфолио» до фото */
+}
+.pf__big {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 690);
+  height: calc(var(--u) * 974);
+  margin: 0;
+  overflow: hidden;
+}
+.pf__side {
+  /* Маленькое фото с подписью, как в «О студии»: залипает под меню и едет за большим фото,
+     пока низ подписи не встанет по низу большого фото */
+  position: sticky;
+  top: calc(var(--u) * 115);
+  flex: none;
+  width: calc(var(--u) * 217);
+  margin: 0;
+}
+.pf__pic {
+  position: relative;
+  width: calc(var(--u) * 217);
+  height: calc(var(--u) * 309);
+  overflow: hidden;
+}
+.pf__big img,
+.pf__pic img {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .6s ease;           /* фото «после» и «до» сменяются плавно и одновременно */
+  will-change: opacity;                   /* отдельный слой: смена без подтормаживаний */
+}
+.pf__big img.is-active,
+.pf__pic img.is-active { opacity: 1; }
+.pf__cap {
+  display: grid;                          /* подписи лежат друг на друге, высота — по самой длинной */
+  margin-top: calc(var(--u) * 11);        /* 11 от фото, как в «О студии» */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.1;
+}
+.pf__cap p {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.pf__cap p.is-active { opacity: 1; }
+/* «Посмотреть работы»: справа, низ кнопки = низ большого фото */
+.pf__btn {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: calc(var(--u) * 453);
+  margin: 0;
+}
+/* ---------- Наши преимущества (тёмный блок после «Портфолио») ---------- */
+.adv {
+  background: #000;
+  color: #fff;
+  padding: calc(var(--u) * 100) var(--page-pad) 0;  /* 100 сверху до «Наши преимущества»; снизу сразу «Ценности» (160) */
+}
+.adv__label {                             /* мелкая подпись: Cousine 12, капс */
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.adv__title {
+  margin: calc(var(--u) * 6) 0 0;         /* 6 от подписи */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1.01;
+}
+/* Тонкая линия — прогресс: белая полоса непрерывно растёт слева направо через все пункты */
+.adv__line {
+  position: relative;
+  height: calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 32);        /* 32 от заголовка */
+  background: rgba(255, 255, 255, .2);
+}
+.adv__bar {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);                   /* заполнение ставит скрипт каждый кадр */
+}
+.adv__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--page-pad);                   /* 20 между колонками: фото 453 (по макету 454) */
+  margin: calc(var(--u) * 32) 0 0;        /* 32 от линии до фото */
+  padding: 0;
+  list-style: none;
+}
+.adv__item { cursor: pointer; }
+.adv__pic {
+  position: relative;
+  height: calc(var(--u) * 322);
+  overflow: hidden;
+}
+.adv__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.adv__pic::after {                        /* неактивные фото затемнены */
+  content: "";
+  position: absolute; inset: 0;
+  background: #000;
+  opacity: .7;
+  transition: opacity .25s ease;          /* смена пунктов быстрая, как на odyssee */
+}
+.adv__head {
+  display: flex;
+  margin-top: calc(var(--u) * 24);        /* 24 от фото */
+  font-family: var(--font-display);
+  font-weight: 300;                       /* Ramillas Light 20 — и цифра, и заголовок */
+  font-size: calc(var(--u) * 20);
+  line-height: 1.1;
+  color: rgba(255, 255, 255, .3);
+  transition: color .25s ease;
+}
+.adv__num { flex: none; width: calc(var(--u) * 78); }   /* «I.» + 68 до заголовка */
+.adv__text {
+  max-width: calc(var(--u) * 272);
+  margin: calc(var(--u) * 24) 0 0 calc(var(--u) * 78);   /* 24 от заголовка, под заголовком */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.14;                      /* 114% */
+  letter-spacing: -0.02em;                /* -2% */
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.adv__item.is-active .adv__pic::after { opacity: 0; }
+.adv__item.is-active .adv__head { color: #fff; }
+.adv__item.is-active .adv__text { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .adv__pic::after, .adv__head, .adv__text { transition: none; }
+}
+
+/* ---------- Наши ценности (тёмный, прокрутка как в «Заботе») ---------- */
+.val {
+  background: #000;
+  color: #fff;
+  padding: calc(var(--u) * 140) 0 0;      /* 140 + 20 (отступ над подписью в закреплённой части) = 160 от «Преимуществ» */
+}
+.val__label {                             /* мелкая подпись: Cousine 12, капс */
+  margin: 0 0 calc(var(--u) * 32);        /* 32 до фото */
+  padding-left: var(--page-pad);
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+/* Пока по дорожке едем, фото и список закреплены у верха экрана; прокрутка листает фото */
+.val__pin { position: sticky; top: 0; padding-top: var(--page-pad); pointer-events: none; }   /* подпись «Наши ценности» закреплена вместе с фото, на 20 от верха экрана */
+/* 100 чёрного от фото до «О мастере». «О мастере» стоит внутри закреплённой части: пока листаются
+   фото, он виден под ними и не подъезжает (на высоких экранах нет пустоты снизу) */
+.val__gap { height: calc(var(--u) * 100); }
+.val__pin .mst { pointer-events: auto; }
+.val__stage { position: relative; height: calc(var(--u) * 648); pointer-events: auto; }
+.val__photos {
+  position: absolute;
+  left: var(--page-pad); top: 0;
+  width: calc(var(--u) * 695);
+  height: calc(var(--u) * 648);
+  overflow: hidden;
+}
+.val__strip { height: 300%; will-change: transform; backface-visibility: hidden; }
+.val__strip img { display: block; width: 100%; height: calc(100% / 3); object-fit: cover; }
+.val__list {
+  position: absolute;
+  left: calc(var(--u) * (20 + 695 + 94));    /* 94 от фото до цифры */
+  top: 0;
+  margin: 0;
+  padding: 0 0 calc(var(--u) * 32);          /* 32 между пунктами — его читает скрипт */
+  list-style: none;
+}
+.val__item {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(var(--u) * (80 + 372));
+  opacity: .3;
+}
+.val__item.is-active { opacity: 1; }
+.val__head {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 80) auto;   /* цифра + 68 до названия */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: normal;
+}
+.val__name { white-space: nowrap; }
+.val__bodyin {
+  box-sizing: border-box;
+  width: calc(var(--u) * (80 + 372));
+  padding: calc(var(--u) * 32) 0 0 calc(var(--u) * 80);   /* 32 от названия до текста */
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 10));
+  pointer-events: none;
+}
+.val__item.is-active .val__bodyin { opacity: 1; transform: none; pointer-events: auto; }
+.val__list.is-ready .val__item { transition: opacity .45s ease, transform .65s cubic-bezier(.3, 0, .2, 1); }
+.val__list.is-ready .val__bodyin { transition: opacity .2s ease, transform .2s ease; }
+.val__list.is-ready .val__item.is-active .val__bodyin {
+  transition: opacity .45s ease .12s, transform .6s cubic-bezier(.2, .7, .2, 1) .12s;
+}
+.val__bodyin p {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+/* ---------- О мастере (белый) ---------- */
+.mst {
+  background: #fff;
+  color: #000;
+  padding: calc(var(--u) * 100) var(--page-pad) 0; /* 100 сверху до «О мастере»; снизу сразу FAQ (160) */
+}
+.mst__label {                             /* мелкая подпись: Cousine 12, капс */
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.mst__title {
+  margin: calc(var(--u) * 6) 0 0;         /* 6 от подписи */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1.01;
+  color: var(--gold);
+}
+.mst__row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: calc(var(--u) * 32);        /* 32 от заголовка до фото */
+}
+.mst__role {                              /* «Основательница…» — блок 217×32 */
+  flex: none;
+  width: calc(var(--u) * 217);
+  margin: 0 calc(var(--u) * 20) 0 0;      /* 20 до фото */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  opacity: .8;
+}
+.mst__fig { position: relative; flex: none; width: calc(var(--u) * 453); margin: 0; }
+.mst__pic { height: calc(var(--u) * 629); overflow: hidden; }   /* фото 453×629 целиком */
+.mst__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mst__btn {                               /* «Записаться к Елене» — поверх низа фото, во всю его ширину */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--u) * 47);
+  background: #000;                       /* появляется чёрной с белым текстом */
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  color: #fff;
+  /* наводим на фото — мягко проявляется, без движения; фото остаётся целым */
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  opacity: 0;
+  transition: opacity .35s ease, background-color .3s ease;
+}
+.mst__fig:hover .mst__btn,
+.mst__btn:focus-visible { opacity: 1; }
+.mst__btn:hover,
+.mst__btn:focus-visible { background: var(--gold); outline: none; }   /* на самой кнопке — золотая (#A48A56) */
+
+.mst__info { flex: 1; min-width: 0; margin-left: calc(var(--u) * 99); }   /* 99 от фото */
+.mst__tabs { position: relative; display: flex; }
+.mst__tab {
+  flex: none;
+  padding: 0 calc(var(--u) * 47.5) calc(var(--u) * 9);
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.1;
+  color: #000;
+  opacity: .3;
+  cursor: pointer;
+  transition: opacity .3s ease;
+}
+.mst__tab:last-of-type { flex: 1; }
+.mst__tab.is-active { opacity: 1; }
+.mst__tab:hover { opacity: .6; }
+.mst__tab.is-active:hover { opacity: 1; }
+.mst__tab:focus-visible { outline: 1px solid #000; outline-offset: calc(var(--u) * 4); }
+/* линия как в «Преимуществах»: серая во всю ширину, чёрный отрезок под активным табом */
+.mst__line {
+  position: relative;
+  height: calc(var(--u) * 3);
+  background: rgba(0, 0, 0, .15);
+}
+.mst__bar {
+  position: absolute; left: 0; top: 0;
+  height: 100%;
+  background: #000;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1);
+}
+.mst__panels { display: grid; margin-top: calc(var(--u) * 32); }   /* 32 от линии до текста */
+.mst__panel {
+  grid-area: 1 / 1;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 15);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+.mst__panel.is-active { opacity: 1; visibility: visible; transition: opacity .35s ease .1s, visibility 0s; }
+.mst__panel p { margin: 0; }
+.mst__panel p + p { margin-top: 1.2em; }  /* пустая строка между абзацами */
+.mst__list { margin: 0; padding: 0; list-style: none; }
+.mst__list li { padding-left: 0.96em; text-indent: -0.96em; }   /* «— » шириной в 2 знака: перенос встаёт под текст, а не под тире */
+@media (prefers-reduced-motion: reduce) { .mst__btn, .mst__tab, .mst__bar, .mst__panel { transition: none; } }
+
+/* ---------- Наборный текст: пробелы уже ----------
+   В Cousine пробел шириной в целую букву и выглядит «двойным». Сужаем только пробелы между словами
+   (буквы не трогаем) во всех абзацах и подписях. Подписи капсом, кнопки и меню — как были. */
+.about__text, .about__cap,
+.care__bodyin p,
+.svc__text, .svc__prices li,
+.pf__cap,
+.adv__text,
+.val__bodyin p,
+.mst__role, .mst__panel { word-spacing: -0.2em; }
+
+/* Везде как в «Профессиональном пути»: межстрочный 120%, межбуквенный −2% (размер шрифта — по макету блока) */
+.about__text, .about__cap,
+.care__bodyin p,
+.svc__text,
+.pf__cap,
+.adv__text,
+.val__bodyin p,
+.mst__role, .mst__panel { line-height: 1.2; letter-spacing: -0.02em; }
+.svc__prices li { letter-spacing: -0.02em; }   /* строки прайса однострочные: высоту задают отступы, межстрочный не трогаем */
+
+/* ---------- FAQ: аккордеоны ---------- */
+.faq {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  color: #000;
+  padding: calc(var(--u) * 160) var(--page-pad);   /* 160 от «О мастере», 160 до футера */
+}
+.faq__intro { flex: none; width: calc(var(--u) * 789); }   /* слева подпись и заголовок, вопросы с 809 */
+.faq__label {
+  margin: 0;
+  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.faq__title {
+  margin: calc(var(--u) * 6) 0 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1.01;
+}
+.faq__list {
+  flex: 1;
+  min-width: 0;
+  margin: 0;                              /* первый вопрос на уровне подписи «FAQ» */
+  padding: 0;
+  list-style: none;
+}
+/* Линия под каждым вопросом (как на reome.com), значок [+] / [−] справа */
+.faq__item { border-bottom: 1px solid rgba(0, 0, 0, .15); }
+.faq__q {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--u) * 20) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 26);         /* Ramillas Light 26 */
+  line-height: 1.25;
+}
+.faq__item:first-child .faq__q { padding-top: 0; }   /* первый вопрос на уровне «FAQ» */
+.faq__q:focus-visible { outline: 1px solid #000; outline-offset: calc(var(--u) * 4); }
+.faq__icon {                              /* [+] / [−] */
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  letter-spacing: -0.04em;
+  transition: opacity .3s ease;
+}
+.faq__q:hover .faq__icon { opacity: .5; }
+/* Ответ раскрывается плавно: высота 0 → по содержимому (grid 0fr → 1fr) */
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1);
+}
+.faq__a > div { overflow: hidden; }
+.faq__a p {
+  max-width: calc(var(--u) * 540);
+  margin: 0;
+  padding: calc(var(--u) * 4) 0 calc(var(--u) * 28);
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 15);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__item.is-open .faq__a p { opacity: .8; transition: opacity .4s ease .1s; }
+@media (prefers-reduced-motion: reduce) { .faq__a, .faq__a p, .faq__icon { transition: none; } }
+
+/* ---------- Футер (чёрный) ---------- */
+.ftr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--page-pad);               /* 20 со всех сторон */
+  background: #000;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 14);
+  line-height: calc(var(--u) * 22);
+}
+.ftr a { transition: opacity .3s ease; }
+.ftr a:hover, .ftr a:focus-visible { opacity: .6; outline: none; }
+.ftr__top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: calc(var(--u) * 140);       /* высота верхней части футера */
+}
+.ftr__nav {                               /* меню в две колонки, между колонками 67 */
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  column-gap: calc(var(--u) * 67);
+  justify-content: start;
+}
+.ftr__logo {                              /* логотип сверху, по центру — весь логотип целиком (по видимой части) */
+  position: absolute;
+  left: 50%; top: var(--page-pad);
+  transform: translateX(-47.6%);          /* справа в файле логотипа пустое поле, центрируем по видимой части */
+}
+.ftr__logo img { display: block; height: calc(var(--u) * 110); width: auto; }
+.ftr__contacts { margin: 0; text-align: right; }
+.ftr__contacts p { margin: 0; }
+.ftr__bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin-top: calc(var(--u) * 58);        /* нижняя строка — у низа футера */
+}
+.ftr__bottom > :nth-child(2) { text-align: center; }
+.ftr__bottom > :nth-child(3) { text-align: right; }
+@media (prefers-reduced-motion: reduce) { .ftr a { transition: none; } }
+
+/* Наборный текст на всём сайте — как в «О мастере» и FAQ: Cousine 15, межстрочный 120%, межбуквенный −2% */
+.about__text, .care__bodyin p, .svc__text, .adv__text, .val__bodyin p { font-size: calc(var(--u) * 15); }
+/* подписи под фото — тем же набором, но на ступень мельче основного текста (13 при тексте 15) */
+.about__cap, .pf__cap { font-size: calc(var(--u) * 13); line-height: 1.2; letter-spacing: -0.02em; word-spacing: -0.2em; }
+</style>
+<link rel="stylesheet" href="assets/tablet.css">
+  <link rel="stylesheet" href="assets/booking.css">
+</head>
+<body id="top">
+
+  <!-- Меню: появляется после первого экрана. Листаем вниз или стоим — меню нет; листаем вверх — меню целиком на подложке -->
+  <header class="menu" id="menu">
+    <a class="header__logo" href="#top" aria-label="RM Gold by Elena Tkachenko — наверх">
+      <img src="assets/img/img-01.svg" alt="RM Gold by Elena Tkachenko" width="167" height="91">
+    </a>
+
+    <nav class="menu__nav" aria-label="Основное меню">
+      <a href="#master">О мастере</a>
+      <a href="portfolio.html">Портфолио</a>
+      <a href="services.html">Услуги</a>
+      <a href="education.html">Обучение</a>
+      <a href="care.html">Уход после процедуры</a>
+    </nav>
+
+    <a class="btn menu__btn" href="#booking" aria-label="Записаться">
+      <svg class="btn__svg" width="139" height="41" viewBox="0 0 139 41" aria-hidden="true">
+        <defs>
+          <mask id="btn-hole-menu" maskUnits="userSpaceOnUse" x="0" y="0" width="139" height="41">
+            <rect width="139" height="41" fill="#fff"/>
+            <text class="btn__text" x="69.5" y="21" text-anchor="middle" dominant-baseline="central" fill="#000">ЗАПИСАТЬСЯ</text>
+          </mask>
+        </defs>
+        <rect class="btn__fill" width="139" height="41" mask="url(#btn-hole-menu)"/>
+        <text class="btn__text btn__label" x="69.5" y="21" text-anchor="middle" dominant-baseline="central">ЗАПИСАТЬСЯ</text>
+      </svg>
+    </a>
+  </header>
+
+  <section class="hero">
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/img/img-02.jpg">
+      <source src="assets/video/video-01.mp4" type="video/mp4">
+    </video>
+    <div class="hero__overlay"></div>
+
+    <header class="header">
+      <a class="header__logo" href="#top" aria-label="RM Gold by Elena Tkachenko — на главную">
+        <img src="assets/img/img-01.svg" alt="RM Gold by Elena Tkachenko" width="167" height="91">
+      </a>
+
+      <div class="header__info">
+        <div class="header__contacts">
+          <a class="header__phone" href="tel:+79263559829">+7(926)355-98-29</a>
+
+          <div class="header__address">
+            <img class="header__pin" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iMjEiIHZpZXdCb3g9IjAgMCAxNSAyMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTcuMjQxMjEgMEMxMS4yNDA0IDQuODk5MjZlLTA1IDE0LjQ4MjMgMy4yNDIwMiAxNC40ODI0IDcuMjQxMjFDMTQuNDgyNCAxMS4yNDA1IDkuOTkyOTQgMTguMjQ4MiA3LjI0MTIxIDIxQzQuNzA2NzMgMTguNDY1NSAwIDExLjI0MDUgMCA3LjI0MTIxQzkuMDk3MDRlLTA1IDMuMjQxOTkgMy4yNDE5NiAwIDcuMjQxMjEgMFpNNy4xMTgxNiA0LjMyMzI0QzUuNjY4NjUgNC4zMjM0IDQuNDkzMzIgNS40OTg3MyA0LjQ5MzE2IDYuOTQ4MjRDNC40OTMxNiA4LjM5Nzg5IDUuNjY4NTYgOS41NzMwOCA3LjExODE2IDkuNTczMjRDOC41Njc5MSA5LjU3MzI0IDkuNzQzMTYgOC4zOTc5OSA5Ljc0MzE2IDYuOTQ4MjRDOS43NDMwMSA1LjQ5ODYzIDguNTY3ODIgNC4zMjMyNCA3LjExODE2IDQuMzIzMjRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="" width="14" height="21">
+            <address>МОСКВА,М.НАГОРНАЯ<br>ЭЛЕКТРОЛИТНЫЙ ПРОЕЗД,5Б</address>
+          </div>
+        </div>
+
+        <a class="btn" href="#booking" aria-label="Записаться">
+          <svg class="btn__svg" width="139" height="41" viewBox="0 0 139 41" aria-hidden="true">
+            <defs>
+              <mask id="btn-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="139" height="41">
+                <rect width="139" height="41" fill="#fff"/>
+                <text class="btn__text" x="69.5" y="21" text-anchor="middle" dominant-baseline="central" fill="#000">ЗАПИСАТЬСЯ</text>
+              </mask>
+            </defs>
+            <rect class="btn__fill" width="139" height="41" mask="url(#btn-hole)"/>
+            <text class="btn__text btn__label" x="69.5" y="21" text-anchor="middle" dominant-baseline="central">ЗАПИСАТЬСЯ</text>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="hero__words">
+      <span>Улучшать.</span>
+      <span>Вдохновлять.</span>
+      <span>Удивлять.</span>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <header class="menu menu--dock" aria-hidden="true">
+      <a class="header__logo" tabindex="-1" href="#top" aria-label="RM Gold by Elena Tkachenko — наверх">
+        <img src="assets/img/img-01.svg" alt="RM Gold by Elena Tkachenko" width="167" height="91">
+      </a>
+
+      <nav class="menu__nav" aria-label="Основное меню (копия)">
+        <a tabindex="-1" href="#master">О мастере</a>
+        <a tabindex="-1" href="portfolio.html">Портфолио</a>
+        <a tabindex="-1" href="services.html">Услуги</a>
+        <a tabindex="-1" href="education.html">Обучение</a>
+        <a tabindex="-1" href="care.html">Уход после процедуры</a>
+      </nav>
+
+      <a class="btn menu__btn" tabindex="-1" href="#booking" aria-label="Записаться">
+        <svg class="btn__svg" width="139" height="41" viewBox="0 0 139 41" aria-hidden="true">
+          <defs>
+            <mask id="btn-hole-dock" maskUnits="userSpaceOnUse" x="0" y="0" width="139" height="41">
+              <rect width="139" height="41" fill="#fff"/>
+              <text class="btn__text" x="69.5" y="21" text-anchor="middle" dominant-baseline="central" fill="#000">ЗАПИСАТЬСЯ</text>
+            </mask>
+          </defs>
+          <rect class="btn__fill" width="139" height="41" mask="url(#btn-hole-dock)"/>
+          <text class="btn__text btn__label" x="69.5" y="21" text-anchor="middle" dominant-baseline="central">ЗАПИСАТЬСЯ</text>
+        </svg>
+      </a>
+    </header>
+    <img class="quote__photo" src="assets/img/quote-elena.jpg" alt="Елена Ткаченко" width="158" height="211">
+
+    <blockquote class="quote__text">
+      <span class="quote__line quote__line--first">«Лучшая оценка, это ваша улыбка</span>
+      <span class="quote__line">у зеркала. И мы делаем всё, чтобы вы улыбались</span>
+      <span class="quote__line">каждое утро.»</span>
+    </blockquote>
+
+    <div class="quote__author">
+      <p class="quote__name">Елена Ткаченко</p>
+      <p class="quote__role">основательница студии и топ мастер</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about__intro">
+      <p class="about__label">О студии</p>
+      <h2 class="about__title">Место, где все<br>начинается</h2>
+      <p class="about__text">Нам важно, чтобы вы&nbsp;чувствовали себя комфортно с&nbsp;самого первого визита. Поэтому мы&nbsp;постарались создать здесь уютное и&nbsp;спокойное пространство, в&nbsp;котором будет комфортно каждой гостье.</p>
+    </div>
+
+    <figure class="about__fig">
+      <div class="about__pic"><img src="assets/img/img-04.jpg" alt="Интерьер студии RM Gold" width="217" height="309"></div>
+      <figcaption class="about__cap">Наша уютная студия — место, где можно расслабиться и уделить время себе.</figcaption>
+    </figure>
+
+    <div class="about__video">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/img/img-05.jpg">
+        <source src="assets/video/video-02.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section class="care" id="details">
+    <h2 class="care__title"><span>Забота</span> в каждой<br>детали</h2>
+
+    <div class="care__track">
+      <div class="care__pin">
+
+      <div class="care__stage">
+        <div class="care__photos">
+          <div class="care__strip">
+            <img src="assets/img/care-wait.jpg" alt="Уютная зона ожидания" width="690" height="727" style="object-position: 50% 85%">
+            <img src="assets/img/care-procedure.jpg" alt="Пространство для процедур" width="690" height="727" style="object-position: 50% 35%">
+            <img src="assets/img/studio-location-map.png" alt="Карта с расположением студии RM Gold у метро Нагорная" width="777" height="515" style="object-position: 19% 50%">
+          </div>
+        </div>
+
+        <ol class="care__list">
+          <li class="care__item is-active">
+            <div class="care__head"><span class="care__num">I.</span><span class="care__name">Уютная зона ожидания</span></div>
+            <div class="care__body"><div class="care__bodyin"><p>Пока вы ждёте начала процедуры, можно устроиться на мягком диване, выпить чашечку кофе или чая и угоститься сладостями.</p></div></div>
+          </li>
+          <li class="care__item">
+            <div class="care__head"><span class="care__num">II.</span><span class="care__name">Пространство для процедур</span></div>
+            <div class="care__body"><div class="care__bodyin"><p>Удобное кресло, профессиональное оборудование и инструменты. Заботимся о чистоте и стараемся сделать процедуру комфортной и безболезненной.</p></div></div>
+          </li>
+          <li class="care__item">
+            <div class="care__head"><span class="care__num">III.</span><span class="care__name">Расположение студии</span></div>
+            <div class="care__body"><div class="care__bodyin"><p>Студия находится всего в 100 метрах от метро «Нагорная».</p></div></div>
+          </li>
+        </ol>
+      </div>
+
+      <section class="philo" id="philosophy">
+        <p class="philo__label">Наша философия</p>
+        <p class="philo__text">Для нас перманентный макияж&nbsp;— это не&nbsp;следование шаблонам, а&nbsp;искусство индивидуального подхода. <span>Мы&nbsp;создаём естественные формы и&nbsp;оттенки, учитывая особенности каждого лица</span> и&nbsp;заботясь о&nbsp;том, как&nbsp;результат&nbsp;будет выглядеть&nbsp;со&nbsp;временем.</p>
+      </section>
+
+      <section class="drop" aria-label="Видео: работа мастера">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/img/img-09.jpg">
+          <source src="assets/video/video-03.mp4" type="video/mp4">
+        </video>
+      </section>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="svc" id="services" data-dark>
+    <p class="svc__label">Направления студии</p>
+    <h2 class="svc__title">Создаём качественный результат <br>и&nbsp;готовим профессионалов</h2>
+
+    <div class="svc__row">
+      <div class="svc__photo">
+        <img src="assets/img/svc-pm.jpg" alt="Мастер за работой" width="690" height="813" loading="lazy" style="object-position: 50% 50%">
+      </div>
+
+      <div class="svc__info">
+        <h3 class="svc__name">Услуги перманентного макияжа</h3>
+        <p class="svc__text">Перманентный макияж помогает подчеркнуть естественные черты лица и сделать привычный образ более выразительным. С его помощью можно скорректировать форму бровей, добавить губам оттенок и чёткость контура или подчеркнуть линию ресниц.</p>
+        <ul class="svc__prices">
+          <li><span>Межресничка</span><span>10 000 ₽</span></li>
+          <li><span>Пудровое наполнение бровей/губы</span><span>10 500 ₽</span></li>
+          <li><span>Стрелка</span><span>11 500 ₽</span></li>
+          <li><span>Удаление лазером</span><span>3 000 ₽</span></li>
+        </ul>
+        <a class="svc__btn" href="#booking">Записаться</a>
+      </div>
+    </div>
+
+    <div class="svc__row svc__row--rev" id="education">
+      <div class="svc__info">
+        <h3 class="svc__name">Обучение перманенту</h3>
+        <p class="svc__text">Если вы хотите освоить перманентный макияж с нуля или повысить свою квалификацию, наша студия предлагает профессиональное обучение для начинающих и практикующих мастеров под руководством Елены Ткаченко.</p>
+        <a class="svc__btn" href="#booking" data-service="Обучение перманенту">Записаться</a>
+      </div>
+
+      <div class="svc__photo">
+        <img src="assets/img/svc-edu.jpg" alt="Обучение перманентному макияжу" width="690" height="813" loading="lazy" style="object-position: 50% 35%">
+      </div>
+    </div>
+  </section>
+
+  <section class="clients" aria-label="Наши клиентки">
+    <h2 class="clients__title">Более 500<span class="clients__faces" aria-hidden="true"><i class="clients__face"><img src="assets/img/img-12.jpg" alt="" width="100" height="100"></i><i class="clients__face"><img src="assets/img/img-13.jpg" alt="" width="100" height="100"></i><i class="clients__face"><img src="assets/img/img-14.jpg" alt="" width="100" height="100"></i></span><br class="clients__brm">клиенток остались <br class="clients__brd"><span>довольны результатом</span> нашей работы.</h2>
+    <a class="clients__btn" href="#booking">Записаться</a>
+  </section>
+
+  <section class="pf" id="portfolio">
+    <p class="pf__label">Портфолио</p>
+    <div class="pf__grid">
+      <!-- Портреты клиенток из портфолио: большая и маленькая фотографии сменяются парами. -->
+      <figure class="pf__big">
+          <img class="is-active" src="assets/img/img-15.jpg" alt="Портфолио: портрет клиентки после процедуры" width="690" height="974">
+          <img src="assets/img/img-16.jpg" alt="Портфолио: портрет клиентки после процедуры" width="690" height="974">
+          <img src="assets/img/img-17.jpg" alt="Портфолио: портрет клиентки после процедуры" width="690" height="974">
+          <img src="assets/img/pf-brows-05.jpg" alt="Портфолио: портрет клиентки с естественными бровями" width="690" height="974">
+      </figure>
+      <figure class="pf__side">
+        <div class="pf__pic">
+          <img class="is-active" src="assets/img/pf-brows-07.jpg" alt="Портфолио: портрет клиентки с естественными бровями" width="217" height="309">
+          <img src="assets/img/pf-brows-09.jpg" alt="Портфолио: портрет клиентки с естественными бровями" width="217" height="309">
+          <img src="assets/img/pf-brows-10.jpg" alt="Портфолио: портрет клиентки с естественными бровями" width="217" height="309">
+          <img src="assets/img/pf-brows-11.jpg" alt="Портфолио: портрет клиентки с естественными бровями" width="217" height="309">
+        </div>
+        <figcaption class="pf__cap">
+          <p class="is-active">Больше работ — в нашем портфолио.</p>
+        </figcaption>
+      </figure>
+      <a class="pf__btn" href="portfolio.html">Посмотреть работы</a>
+    </div>
+  </section>
+
+  <section class="adv" id="advantages" data-dark>
+    <p class="adv__label">Наши преимущества</p>
+    <h2 class="adv__title">Нам доверяют, потому что...</h2>
+    <div class="adv__line" aria-hidden="true"><i class="adv__bar"></i></div>
+    <ol class="adv__list">
+      <li class="adv__item">
+        <div class="adv__pic"><img src="assets/img/adv-1.jpg" alt="Пигмент растворяется в воде" width="454" height="322" loading="lazy"></div>
+        <div class="adv__head"><span class="adv__num">I.</span><span class="adv__name">Только натуральные пигменты</span></div>
+        <p class="adv__text">Работаем на сертифицированных минеральных пигментах. Со временем они мягко светлеют и сохраняют натуральный оттенок, без серого и синего.</p>
+      </li>
+      <li class="adv__item">
+        <div class="adv__pic"><img src="assets/img/adv-2.jpg" alt="Закрытые глаза и брови крупным планом" width="454" height="322" loading="lazy"></div>
+        <div class="adv__head"><span class="adv__num">II.</span><span class="adv__name">Берёмся за сложные случаи</span></div>
+        <p class="adv__text">Перекрываем и корректируем старый перманент, работаем с асимметрией и рубцами. Сначала консультация — честно скажем, чего можно добиться.</p>
+      </li>
+      <li class="adv__item is-active">
+        <div class="adv__pic"><img src="assets/img/adv-3.jpg" alt="Две улыбающиеся женщины" width="454" height="322" loading="lazy"></div>
+        <div class="adv__head"><span class="adv__num">III.</span><span class="adv__name">Спокойствие на каждом этапе</span></div>
+        <p class="adv__text">Заранее объясняем, как пройдёт процедура, даём памятку по уходу и остаёмся на связи до полного заживления.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="val" id="values" data-dark>
+    <div class="val__track">
+      <div class="val__pin">
+        <p class="val__label">Наши ценности</p>
+        <div class="val__stage">
+          <div class="val__photos">
+            <div class="val__strip">
+              <img src="assets/img/val-natural.jpeg" alt="Естественность и индивидуальность: естественный результат перманентного макияжа бровей" width="960" height="1280" loading="lazy" style="object-position: 50% 25%">
+              <img src="assets/img/val-safety.jpg" alt="Безопасность: стерильные инструменты для процедуры" width="853" height="1280" loading="lazy" style="object-position: 50% 70%">
+              <img src="assets/img/val-comfort-care.jpeg" alt="Комфорт и забота: мастер проводит процедуру в студии" width="739" height="1280" loading="lazy" style="object-position: 50% 70%">
+            </div>
+          </div>
+          <ol class="val__list">
+          <li class="val__item is-active">
+            <div class="val__head"><span class="val__num">I.</span><span class="val__name">Естественность и индивидуальность</span></div>
+            <div class="val__body"><div class="val__bodyin"><p>Наша задача — подчеркнуть ваши природные черты, деликатно скорректировать форму и добавить выразительности там, где это необходимо</p></div></div>
+          </li>
+          <li class="val__item">
+            <div class="val__head"><span class="val__num">II.</span><span class="val__name">Безопасность</span></div>
+            <div class="val__body"><div class="val__bodyin"><p>Безопасность — один из главных принципов нашей работы. Рабочая поверхность и оборудование тщательно обрабатываются до и после каждого клиента.</p></div></div>
+          </li>
+          <li class="val__item">
+            <div class="val__head"><span class="val__num">III.</span><span class="val__name">Комфорт и забота</span></div>
+            <div class="val__body"><div class="val__bodyin"><p>Мы внимательно относимся к вашим пожеланиям, подробно объясняем процесс и создаём комфортные условия во время процедуры.</p></div></div>
+          </li>
+          </ol>
+        </div>
+        <div class="val__gap"></div>
+
+        <section class="mst" id="master" data-light>
+          <p class="mst__label">О мастере</p>
+          <h2 class="mst__title">Елена Ткаченко</h2>
+          <div class="mst__row">
+            <p class="mst__role">Основательница PM GOLD, <span style="white-space:nowrap">мастер-тренер</span></p>
+            <figure class="mst__fig">
+              <div class="mst__pic"><img src="assets/img/master.jpg" alt="Елена Ткаченко" width="453" height="629" loading="lazy"></div>
+              <a class="mst__btn" href="#booking">Записаться к Елене</a>
+            </figure>
+            <div class="mst__info">
+              <div class="mst__tabs" role="tablist" aria-label="О мастере">
+                <button class="mst__tab is-active" role="tab" id="mst-tab-1" aria-selected="true" aria-controls="mst-panel-1">Опыт и достижения</button>
+                <button class="mst__tab" role="tab" id="mst-tab-2" aria-selected="false" aria-controls="mst-panel-2" tabindex="-1">Профессиональный путь</button>
+              </div>
+              <div class="mst__line" aria-hidden="true"><i class="mst__bar"></i></div>
+              <div class="mst__panels">
+                <div class="mst__panel is-active" role="tabpanel" id="mst-panel-1" aria-labelledby="mst-tab-1">
+                  <ul class="mst__list">
+                    <li>—&nbsp;Базовое обучение перманенту в ведущей школе Москвы</li>
+                    <li>—&nbsp;Курсы бровиста, ламинирования ресниц и визажа</li>
+                    <li>—&nbsp;Десятки обучений, дипломы и сертификаты</li>
+                    <li>—&nbsp;Участница мирового чемпионата GLOBAL PM, 2022</li>
+                    <li>—&nbsp;Более 1000 работ</li>
+                    <li>—&nbsp;Спикер и партнёр Мирового рекордного нетворкинга <br class="mst__br">бизнес-мам, вошедшего в Книгу рекордов России</li>
+                  </ul>
+                </div>
+                <div class="mst__panel" role="tabpanel" id="mst-panel-2" aria-labelledby="mst-tab-2">
+                  <p>В&nbsp;профессии с&nbsp;2018 года. Когда-то я&nbsp;сама долго не&nbsp;решалась на&nbsp;перманент: боялась, что&nbsp;будет больно и&nbsp;неестественно. Поэтому хорошо понимаю, с&nbsp;какими сомнениями приходят ко&nbsp;мне клиентки, и&nbsp;всегда начинаю с&nbsp;разговора. За&nbsp;эти&nbsp;годы я&nbsp;убедилась, что&nbsp;красивый перманент&nbsp;— это&nbsp;не&nbsp;только техника, но&nbsp;и&nbsp;внимание к&nbsp;человеку: важно услышать, что&nbsp;вас беспокоит, и&nbsp;подчеркнуть то, что&nbsp;уже&nbsp;есть.</p>
+                  <p>Я&nbsp;очень люблю свою работу и&nbsp;людей, которые ко&nbsp;мне приходят. Для меня перманент&nbsp;— это&nbsp;возможность подчеркнуть красоту, которая уже&nbsp;есть, и&nbsp;помочь женщине почувствовать себя увереннее. Около 95% моих клиенток приходят по&nbsp;рекомендации, и&nbsp;для&nbsp;меня это&nbsp;самый значимый показатель. Тот же&nbsp;подход я&nbsp;передаю ученицам в&nbsp;своей&nbsp;студии.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="faq__intro">
+      <h2 class="faq__label">FAQ</h2>
+    </div>
+    <ul class="faq__list">
+        <li class="faq__item is-open">
+          <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1"><span>Больно ли делать перманент?</span><span class="faq__icon" aria-hidden="true">[−]</span></button></h3>
+          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ощущения индивидуальны и&nbsp;зависят от&nbsp;чувствительности кожи. Во&nbsp;время процедуры может ощущаться лёгкий дискомфорт, но&nbsp;мастер старается сделать всё&nbsp;максимально бережно и&nbsp;комфортно.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span>Сколько держится перманент?</span><span class="faq__icon" aria-hidden="true">[+]</span></button></h3>
+          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>В&nbsp;среднем результат сохраняется от&nbsp;1&nbsp;до&nbsp;2&nbsp;лет. Срок зависит от&nbsp;особенностей кожи, выбранной техники, ухода и&nbsp;индивидуальных особенностей организма.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span>Сразу после процедуры всё выглядит слишком ярко. Так и&nbsp;останется?</span><span class="faq__icon" aria-hidden="true">[+]</span></button></h3>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Нет, сразу после процедуры оттенок обычно выглядит более насыщенным. По&nbsp;мере заживления цвет становится мягче и&nbsp;естественнее. Окончательный результат можно оценить после полного восстановления&nbsp;кожи.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span>Смогу ли я на следующий день пойти на работу?</span><span class="faq__icon" aria-hidden="true">[+]</span></button></h3>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Как правило, да. Но&nbsp;в&nbsp;первые дни цвет может быть ярче, а&nbsp;в&nbsp;зоне процедуры могут наблюдаться небольшое покраснение или&nbsp;отёчность. Это стоит учитывать, если у&nbsp;вас запланированы важные&nbsp;встречи.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span>Больно ли удалять старый татуаж?</span><span class="faq__icon" aria-hidden="true">[+]</span></button></h3>
+          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Ощущения зависят от&nbsp;индивидуальной чувствительности и&nbsp;особенностей процедуры. Мастер заранее расскажет, как&nbsp;проходит удаление, и&nbsp;поможет подготовиться&nbsp;к&nbsp;нему.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span>Кому нельзя делать перманент?</span><span class="faq__icon" aria-hidden="true">[+]</span></button></h3>
+          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Есть ряд противопоказаний, например беременность, период грудного вскармливания, острые воспалительные и&nbsp;инфекционные заболевания, нарушения свёртываемости крови и&nbsp;некоторые хронические состояния. Перед процедурой важно обсудить состояние здоровья с&nbsp;мастером и&nbsp;при&nbsp;необходимости проконсультироваться&nbsp;с&nbsp;врачом.</p></div></div>
+        </li>
+    </ul>
+  </section>
+
+
+  <footer class="ftr" data-dark>
+    <div class="ftr__top">
+      <nav class="ftr__nav" aria-label="Меню в подвале">
+        <a href="#master">О мастере</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="services.html">Услуги</a>
+        <a href="education.html">Обучение</a>
+        <a href="care.html">Уход после процедуры</a>
+      </nav>
+      <address class="ftr__contacts">
+        <p>Адрес: г.&nbsp;Москва, Электролитный&nbsp;проезд,&nbsp;5Б</p>
+        <p>Телефон/<a href="https://wa.me/79263559829" target="_blank" rel="noopener">Whatsapp</a>: <a href="tel:+79263559829">+7(926)355-98-29</a></p>
+        <p>Telegram: <a href="https://t.me/pmtkachenko" target="_blank" rel="noopener">@pmtkachenko</a></p>
+      </address>
+    </div>
+    <a class="ftr__logo" href="#top" aria-label="RM Gold by Elena Tkachenko — наверх"><img src="assets/img/img-01.svg" alt="RM Gold by Elena Tkachenko" width="202" height="110" loading="lazy"></a>
+    <div class="ftr__bottom">
+      <span>© PM GOLD, 2026, ИП&nbsp;Ткаченко&nbsp;Елена</span>
+      <a href="#">Согласие на обработку персональных данных</a>
+      <a href="#">Политика обработки персональных данных</a>
+    </div>
+  </footer>
+
+  <script>
+// Видео в первом экране: автозапуск без звука.
+// Если браузер заблокировал автоплей — пробуем запустить при первом касании.
+(function () {
+  var videos = document.querySelectorAll('video');
+  Array.prototype.forEach.call(videos, function (video) {
+    video.muted = true;
+    var p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {
+        var start = function () { video.play(); };
+        window.addEventListener('pointerdown', start, { once: true });
+      });
+    }
+  });
+})();
+
+// Меню.
+// • Копия над цитатой (.menu--dock) — часть страницы. Листаем вниз от первого экрана — выпадает из-под видео.
+// • Верхнее меню — только при прокрутке вверх и только когда копия уже ушла за верх экрана
+//   (иначе видна сама копия на своём месте). Листаем вниз или стоим — верхнего меню нет.
+(function () {
+  var menu = document.getElementById('menu');
+  var dock = document.querySelector('.menu--dock');
+  var hero = document.querySelector('.hero');
+  if (!menu || !hero) return;
+  var ticking = false, lastY = window.scrollY, open = false, wasTop = false, jumpRaf = 0;
+  var STEP = 4;                         // мелкие подёргивания тачпада не считаются сменой направления
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, y = window.scrollY;
+    var hb = hero.getBoundingClientRect().bottom;      // верх копии меню = низ видео
+    if (y > lastY + STEP) { open = false; lastY = y; }
+    else if (y < lastY - STEP) { open = true; lastY = y; }
+    if (y <= 0) open = false;
+    // копия выпадает, как только отлистали от первого экрана; у самого первого экрана — снова под видео
+    if (dock) {
+      if (hb <= vh * 0.75) dock.classList.add('is-dropped');
+      else if (hb >= vh) dock.classList.remove('is-dropped');
+    }
+    var top = open && hb <= 0;                          // верхнее меню: листаем вверх, копия ушла за экран
+    if (top !== wasTop && hb > -menu.offsetHeight) {    // подмена ровно на месте копии — без анимаций
+      menu.classList.add('is-jump');
+      cancelAnimationFrame(jumpRaf);
+      jumpRaf = requestAnimationFrame(function () { requestAnimationFrame(function () { menu.classList.remove('is-jump'); }); });
+    }
+    wasTop = top;
+    menu.classList.toggle('is-visible', y > 0);
+    menu.classList.toggle('is-shown', top);
+    // над тёмным блоком пункты меню белые
+    var mid = menu.offsetHeight / 2, dark = false;
+    document.querySelectorAll('[data-dark]').forEach(function (sec) {
+      var r = sec.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) dark = true;
+    });
+    document.querySelectorAll('[data-light]').forEach(function (sec) {   // светлый блок внутри тёмного
+      var r = sec.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) dark = false;
+    });
+    menu.classList.toggle('menu--dark', dark);
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
+
+// «Забота в каждой детали»: заголовок уезжает со страницей, закреплены только фото и список.
+// Прокрутка листает фото; текст меняется сразу, как только появляется новое фото.
+(function () {
+  var track = document.querySelector('.care__track');
+  var pin = document.querySelector('.care__pin');
+  var strip = document.querySelector('.care__strip');
+  var list = document.querySelector('.care__list');
+  var items = document.querySelectorAll('.care__item');
+  if (!track || !pin || !strip || !list || !items.length) return;
+
+  var heads = [], inners = [];
+  Array.prototype.forEach.call(items, function (it) {
+    heads.push(it.querySelector('.care__head'));
+    inners.push(it.querySelector('.care__bodyin'));
+  });
+
+  // Фото «текут» вместе с прокруткой: без пауз и без рывков (как на odyssee.com.au).
+  // Лента едет ровно пропорционально прокрутке, а сглаживание (LERP) убирает ступеньки от колёсика.
+  var HOLD = 0.06;                      // небольшой запас в начале и в конце, чтобы первое/последнее фото было видно целиком
+  var target = 0, pos = 0, raf = 0;
+  var current = -1;
+  var ticking = false;
+
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function render() {
+    raf = 0;
+    pos = target;                       // фото идут ровно со страницей; плавность даёт общий плавный скролл
+    strip.style.transform = 'translate3d(0,' + (-pos * 100 / 3).toFixed(3) + '%,0)';
+    // текст меняется, когда новое фото закрыло половину кадра
+    setActive(pos < 0.5 ? 0 : (pos < 1.5 ? 1 : 2));
+  }
+
+  // Размеры блока всегда по макету. Чтобы первое фото было видно целиком, блок закрепляется
+  // на 115 от верха, а если экран ниже, поднимается ровно настолько, чтобы низ фото был на экране.
+  var stage = document.querySelector('.care__stage'), photos = document.querySelector('.care__photos');
+  var SCROLL = 1500;                    // длина прокрутки блока (в px макета)
+  // Раскладка под текущий размер окна: закреплённая часть = высота экрана,
+  // фото под меню (115), а если экран низкий — фото поднимается, чтобы влезть целиком.
+  function place() {
+    var u = window.innerWidth / 1440, vh = window.innerHeight;
+    if (window.innerWidth <= 599) {       // телефон: три карточки друг под другом, ничего не закрепляется
+      stage.style.height = photos.style.height = list.style.top = pin.style.top = track.style.marginTop = pin.style.paddingTop = '';
+      track.style.height = 'auto';
+      return;
+    }
+    if (window.innerWidth <= 1099) {      // планшет: фото 728×767 на всю ширину, список под фото (32), всё вместе влезает в экран
+      var t = window.innerWidth / 768;
+      list.style.top = '0px';
+      var gapT = parseFloat(getComputedStyle(list).paddingBottom) || 0, listH = 0, maxIn = 0;
+      for (var k = 0; k < items.length; k++) { listH += heads[k].offsetHeight; maxIn = Math.max(maxIn, inners[k].offsetHeight); }
+      listH += (items.length - 1) * gapT + maxIn;
+      var ph = Math.max(360 * t, Math.min(767 * t, vh - 32 * t - listH - 20 * t));
+      photos.style.height = ph.toFixed(1) + 'px';
+      list.style.top = (ph + 32 * t).toFixed(1) + 'px';
+      stage.style.height = (ph + 32 * t + listH).toFixed(1) + 'px';
+      pin.style.paddingTop = '0px';
+      track.style.marginTop = '0px';
+      track.style.height = (pin.offsetHeight + SCROLL * t).toFixed(1) + 'px';
+      pin.style.top = Math.max(0, vh - pin.offsetHeight).toFixed(1) + 'px';
+      return;
+    }
+    list.style.top = '';
+    // Фото закрепляется, когда его верхний край упирается в верх экрана (без белой полосы сверху).
+    // До этого заголовок «Заботы» стоит в 36 над фото и просто уходит вверх вместе со страницей.
+    // Если экран ниже фото — фото становится ниже экрана по высоте, чтобы его было видно целиком
+    // (ширина и сетка по макету, кадр обрезается через object-fit: cover).
+    var photoH = Math.max(480 * u, Math.min(727 * u, vh));
+    stage.style.height = photos.style.height = photoH.toFixed(1) + 'px';
+    pin.style.paddingTop = '0px';
+    track.style.marginTop = '0px';
+    // закреплённая часть = фото + «Философия» под ними (160 от фото); пустоты снизу больше нет
+    track.style.height = (pin.offsetHeight + SCROLL * u).toFixed(1) + 'px';
+    // на узком и высоком экране закреплённая часть ниже экрана — тогда она прилипает низом к низу экрана,
+    // чтобы под ней не было пустой полосы и следующий блок шёл сразу за ней
+    pin.style.top = Math.max(0, vh - pin.offsetHeight).toFixed(1) + 'px';
+  }
+
+  function layout(idx) {
+    var gap = parseFloat(getComputedStyle(list).paddingBottom) || 0;
+    var y = 0;
+    for (var i = 0; i < items.length; i++) {
+      items[i].style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      y += heads[i].offsetHeight + (i === idx ? inners[i].offsetHeight : 0) + gap;
+    }
+  }
+  function setActive(idx, force) {
+    if (idx === current && !force) return;
+    current = idx;
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-active', i === idx);
+    layout(idx);
+  }
+
+  function update() {
+    ticking = false;
+    if (window.innerWidth <= 599) {       // телефон: карточки стоят сами по себе — без сдвигов и подсветки
+      strip.style.transform = '';
+      for (var i = 0; i < items.length; i++) { items[i].style.transform = ''; items[i].classList.add('is-active'); }
+      current = -1;
+      return;
+    }
+    var dist = track.offsetHeight - pin.offsetHeight;
+    if (dist <= 0) return;
+    var t = clamp(-track.getBoundingClientRect().top / dist);
+    target = clamp((t - HOLD) / (1 - 2 * HOLD)) * 2;   // 0 = фото I, 1 = фото II, 2 = фото III
+    render();
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { place(); setActive(current, true); onScroll(); });
+  place();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(); setActive(current, true); update(); });
+  update();
+  // включаем плавность только после первой раскладки
+  requestAnimationFrame(function () { requestAnimationFrame(function () { list.classList.add('is-ready'); }); });
+})();
+
+// «Направления студии»: при наведении на «Записаться» на ч/б фото этого же ряда плавно появляется цветная заливка
+(function () {
+  document.querySelectorAll('.svc__row').forEach(function (row) {
+    var btn = row.querySelector('.svc__btn');
+    if (!btn) return;
+    function on()  { row.classList.add('is-tinted'); }
+    function off() { row.classList.remove('is-tinted'); }
+    btn.addEventListener('mouseenter', on);
+    btn.addEventListener('mouseleave', off);
+    btn.addEventListener('focus', on);
+    btn.addEventListener('blur', off);
+  });
+})();
+
+// Плавный скролл для колёсика мышки: страница мягко «докатывается».
+// Тачпад (и Magic Mouse) уже прокручивают плавно сами — их не трогаем, иначе страница
+// отстаёт от пальцев (двойное сглаживание, ощущение «думает»).
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPEED = 9;                        // скорость докрутки (в секунду): больше — резче; не зависит от частоты экрана
+  var target = window.scrollY, cur = target, raf = 0, prev = 0;
+  function maxY() { return document.documentElement.scrollHeight - window.innerHeight; }
+  function step(now) {
+    var dt = prev ? Math.min(.05, (now - prev) / 1000) : 1 / 60;
+    prev = now;
+    cur += (target - cur) * (1 - Math.exp(-SPEED * dt));
+    if (Math.abs(target - cur) < 0.5) cur = target;
+    window.scrollTo(0, cur);
+    if (cur !== target) raf = requestAnimationFrame(step); else { raf = 0; prev = 0; }
+  }
+  function go(y) {
+    if (!raf) cur = window.scrollY;
+    target = Math.max(0, Math.min(maxY(), y));
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; prev = 0; } target = cur = window.scrollY; }
+  // колёсико мышки: шаги кратны 120 (wheelDelta) или крупные; тачпад — мелкие частые значения
+  function isMouseWheel(e) {
+    if (e.deltaMode !== 0) return true;
+    if (e.wheelDeltaY) return Math.abs(e.wheelDeltaY) % 120 === 0;
+    return Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY);
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // зум и горизонтальная прокрутка — как обычно
+    if (!isMouseWheel(e)) { stop(); return; }                           // тачпад — родная прокрутка, без задержки
+    e.preventDefault();
+    var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+    go((raf ? target : window.scrollY) + d);
+  }, { passive: false });
+  // клавиши, полоса прокрутки и т.п. — обычный скролл, просто подхватываем позицию
+  window.addEventListener('scroll', function () { if (!raf) target = cur = window.scrollY; }, { passive: true });
+  // ссылки-якоря меню тоже едут плавно
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id ? document.getElementById(id) : null;
+    if (!el && id !== 'top') return;
+    e.preventDefault();
+    if (!el || id === 'top') return go(0);
+    var y = el.getBoundingClientRect().top + window.scrollY;
+    var pin = el.closest('.val__pin, .care__pin');
+    if (pin) {                                   // внутри закреплённой части: считаем от конца её дорожки
+      var tr = pin.parentNode, pr = pin.getBoundingClientRect();
+      var trackEnd = tr.getBoundingClientRect().top + window.scrollY + tr.offsetHeight;
+      y = trackEnd - pin.offsetHeight + (el.getBoundingClientRect().top - pr.top);
+    }
+    go(y - 115 * window.innerWidth / 1440);
+  });
+})();
+
+// «Портфолио»: как только блок появился на экране, портреты клиенток сменяются парами.
+// Когда блок уходит с экрана, смена останавливается, чтобы не крутиться впустую.
+(function () {
+  var grid = document.querySelector('.pf__grid');
+  if (!grid) return;
+  var groups = [
+    grid.querySelectorAll('.pf__big img'),
+    grid.querySelectorAll('.pf__pic img')
+  ];
+  var n = groups[0].length, current = 0, timer = 0, first = 0;
+  var DELAY = 2000;                     // сколько показываем каждую пару, мс
+  var FIRST = 700;                      // первая смена — почти сразу, чтобы было видно, что фото листаются
+  if (n < 2) return;
+  // заранее раскодируем все фото, чтобы первая смена не тормозила
+  Array.prototype.forEach.call(grid.querySelectorAll('img'), function (img) { if (img.decode) img.decode().catch(function () {}); });
+  function show(idx) {
+    current = idx;
+    groups.forEach(function (list) {
+      for (var i = 0; i < list.length; i++) list[i].classList.toggle('is-active', i === idx);
+    });
+  }
+  function next() { show((current + 1) % n); }
+  function start() {
+    if (timer || first) return;
+    first = setTimeout(function () { first = 0; next(); timer = setInterval(next, DELAY); }, FIRST);
+  }
+  function stop() { clearTimeout(first); clearInterval(timer); first = timer = 0; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries[0].isIntersecting ? start() : stop();
+    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' }).observe(grid);   // старт, как только фото поднялось над нижними 15% экрана
+  } else {
+    start();
+  }
+})();
+
+// «Наши преимущества» — как на odyssee.com.au: линия сверху непрерывно заполняется слева направо
+// через все пункты (как таймер). Пока полоса идёт по отрезку пункта, он активный: фото светлое,
+// заголовок белый, видно описание. Дошла до следующего — смена (быстро).
+// Наведение мышкой: пункт становится активным, полоса перескакивает на его отрезок и бежит дальше (без паузы).
+(function () {
+  var list = document.querySelector('.adv__list');
+  if (!list) return;
+  var items = list.querySelectorAll('.adv__item');
+  var bar = document.querySelector('.adv__bar');
+  var n = items.length, D = 4500;                     // сколько длится каждый пункт, мс
+  var t = 0, last = 0, raf = 0, visible = false, current = -1;
+  function show(idx) {
+    if (idx === current) return;
+    current = idx;
+    for (var i = 0; i < n; i++) {
+      items[i].classList.toggle('is-active', i === idx);
+    }
+  }
+  function draw() {
+    bar.style.transform = 'scaleX(' + (t / (n * D)).toFixed(4) + ')';
+    show(Math.min(n - 1, Math.floor(t / D)));
+  }
+  function tick(now) {
+    raf = 0;
+    if (!visible) { last = 0; return; }
+    if (last) t += Math.min(100, now - last);         // после паузы вкладки не прыгаем
+    last = now;
+    if (t >= n * D) t = 0;                             // круг закончился — сначала
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function run() { if (!raf) raf = requestAnimationFrame(tick); }
+  Array.prototype.forEach.call(items, function (it, i) {
+    it.addEventListener('mouseenter', function () { if (narrow && narrow.matches) return; if (current !== i) { t = i * D; draw(); } });   // на планшете наведение не переключает
+  });
+  // планшет и телефон: как на odyssee — нажали на правую часть фото → следующий пункт, на левую → предыдущий.
+  // Фото меняется сразу, без сдвига. Пальцем можно ещё и смахнуть влево/вправо.
+  var narrow = window.matchMedia('(max-width: 1099px)');
+  function go(step) { t = ((current + step + n) % n) * D; draw(); }
+  list.addEventListener('click', function (e) {
+    if (!narrow.matches) return;
+    var r = list.getBoundingClientRect();
+    go(e.clientX - r.left > r.width / 2 ? 1 : -1);
+  });
+  var x0 = null, y0 = 0;
+  list.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  list.addEventListener('touchend', function (e) {
+    if (x0 === null || !narrow.matches) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); go(dx < 0 ? 1 : -1); }
+  });
+  draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) run(); },
+      { rootMargin: '0px 0px -20% 0px' }).observe(list);
+  } else { visible = true; run(); }
+})();
+
+// «Наши ценности»: как «Забота в каждой детали». Фото закрепляется, когда его верх упирается в верх экрана;
+// прокрутка ровно двигает ленту из трёх фото, пункт справа раскрывается, когда новое фото закрыло полкадра.
+(function () {
+  var track = document.querySelector('.val__track');
+  var pin = document.querySelector('.val__pin');
+  var strip = document.querySelector('.val__strip');
+  var list = document.querySelector('.val__list');
+  var items = document.querySelectorAll('.val__item');
+  var stage = document.querySelector('.val__stage'), photos = document.querySelector('.val__photos');
+  if (!track || !pin || !strip || !list || !items.length) return;
+  var heads = [], inners = [];
+  Array.prototype.forEach.call(items, function (it) {
+    heads.push(it.querySelector('.val__head'));
+    inners.push(it.querySelector('.val__bodyin'));
+  });
+  var n = items.length, HOLD = 0.06, SCROLL = 1500, current = -1, ticking = false;
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function place() {
+    var u = window.innerWidth / 1440, vh = window.innerHeight;
+    var above = stage.getBoundingClientRect().top - pin.getBoundingClientRect().top;   // 20 + подпись + 32 над фото
+    if (window.innerWidth <= 599) {       // телефон: как «Забота» — три карточки друг под другом, ничего не закрепляется
+      stage.style.height = photos.style.height = list.style.top = pin.style.top = '';
+      track.style.height = 'auto';
+      return;
+    }
+    if (window.innerWidth <= 1099) {      // планшет: как «Забота» — фото 728×767 на всю ширину, список под фото (32), всё вместе на экране
+      var t = window.innerWidth / 768;
+      var gapT = parseFloat(getComputedStyle(list).paddingBottom) || 0, listH = 0, maxIn = 0;
+      for (var k = 0; k < n; k++) { listH += heads[k].offsetHeight; maxIn = Math.max(maxIn, inners[k].offsetHeight); }
+      listH += (n - 1) * gapT + maxIn;
+      var ph = Math.max(360 * t, Math.min(767 * t, vh - above - 32 * t - listH - 20 * t));
+      photos.style.height = ph.toFixed(1) + 'px';
+      list.style.top = (ph + 32 * t).toFixed(1) + 'px';
+      stage.style.height = (ph + 32 * t + listH).toFixed(1) + 'px';
+      track.style.height = (pin.offsetHeight + SCROLL * t).toFixed(1) + 'px';
+      pin.style.top = Math.max(0, vh - pin.offsetHeight).toFixed(1) + 'px';
+      return;
+    }
+    list.style.top = '';
+    var photoH = Math.max(480 * u, Math.min(648 * u, vh - above));   // подпись и фото целиком на экране
+    stage.style.height = photos.style.height = photoH.toFixed(1) + 'px';
+    track.style.height = (pin.offsetHeight + SCROLL * u).toFixed(1) + 'px';
+    // узкий высокий экран: «О мастере» внизу закреплённой части прилипает к низу экрана — без чёрной полосы под ней
+    pin.style.top = Math.max(0, vh - pin.offsetHeight).toFixed(1) + 'px';
+  }
+  function layout(idx) {
+    var gap = parseFloat(getComputedStyle(list).paddingBottom) || 0, y = 0;
+    for (var i = 0; i < n; i++) {
+      items[i].style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      y += heads[i].offsetHeight + (i === idx ? inners[i].offsetHeight : 0) + gap;
+    }
+  }
+  function setActive(idx, force) {
+    if (idx === current && !force) return;
+    current = idx;
+    for (var i = 0; i < n; i++) items[i].classList.toggle('is-active', i === idx);
+    layout(idx);
+  }
+  function update() {
+    ticking = false;
+    if (window.innerWidth <= 599) {       // телефон: карточки стоят сами по себе
+      strip.style.transform = '';
+      for (var i = 0; i < n; i++) { items[i].style.transform = ''; items[i].classList.add('is-active'); }
+      current = -1;
+      return;
+    }
+    var dist = track.offsetHeight - pin.offsetHeight;
+    if (dist <= 0) return;
+    var t = clamp(-track.getBoundingClientRect().top / dist);
+    var pos = clamp((t - HOLD) / (1 - 2 * HOLD)) * (n - 1);
+    strip.style.transform = 'translate3d(0,' + (-pos * 100 / n).toFixed(3) + '%,0)';
+    setActive(Math.min(n - 1, Math.floor(pos + 0.5)));
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { place(); setActive(current, true); onScroll(); });
+  place();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(); setActive(current, true); update(); });
+  update();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { list.classList.add('is-ready'); }); });
+})();
+
+// Видео играют, только когда видны на экране (плюс небольшой запас): остальные стоят на паузе
+// и не грузят процессор и видеокарту. Нижние видео начинают грузиться, когда до них недалеко.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (v.preload !== 'auto') v.preload = 'auto';
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '300px 0px' });
+  document.querySelectorAll('video').forEach(function (v) { io.observe(v); });
+})();
+
+// «О мастере»: табы «Опыт и достижения» / «Профессиональный путь». Чёрный отрезок линии
+// переезжает под выбранный таб и становится его ширины; текст сменяется плавно.
+(function () {
+  var tabs = document.querySelectorAll('.mst__tab');
+  var panels = document.querySelectorAll('.mst__panel');
+  var bar = document.querySelector('.mst__bar');
+  if (!tabs.length || !bar) return;
+  var current = 0;
+  function placeBar() {
+    var t = tabs[current], box = t.parentNode.getBoundingClientRect(), r = t.getBoundingClientRect();
+    bar.style.width = r.width + 'px';
+    bar.style.transform = 'translateX(' + (r.left - box.left) + 'px)';
+  }
+  function select(i, focus) {
+    current = i;
+    for (var k = 0; k < tabs.length; k++) {
+      var on = k === i;
+      tabs[k].classList.toggle('is-active', on);
+      tabs[k].setAttribute('aria-selected', on);
+      tabs[k].tabIndex = on ? 0 : -1;
+      panels[k].classList.toggle('is-active', on);
+    }
+    placeBar();
+    if (focus) tabs[i].focus();
+  }
+  Array.prototype.forEach.call(tabs, function (t, i) {
+    t.addEventListener('click', function () { select(i); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        select((i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true);
+      }
+    });
+  });
+  bar.style.transition = 'none'; placeBar(); bar.offsetWidth; bar.style.transition = '';
+  window.addEventListener('resize', placeBar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeBar);
+})();
+
+// FAQ: аккордеоны. Первый вопрос открыт сразу. Клик по вопросу открывает ответ, остальные закрываются; [+] ↔ [−].
+(function () {
+  var items = document.querySelectorAll('.faq__item');
+  Array.prototype.forEach.call(items, function (it) {
+    var btn = it.querySelector('.faq__q');
+    btn.addEventListener('click', function () {
+      var open = !it.classList.contains('is-open');
+      Array.prototype.forEach.call(items, function (o) {
+        var on = o === it && open;
+        o.classList.toggle('is-open', on);
+        o.querySelector('.faq__q').setAttribute('aria-expanded', on);
+        o.querySelector('.faq__icon').textContent = on ? '[−]' : '[+]';
+      });
+    });
+  });
+})();
+</script>
+<script src="assets/tablet.js"></script>
+<script src="assets/booking.js"></script>
+</body>
+</html>

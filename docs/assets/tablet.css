@@ -1,0 +1,969 @@
+/* ================= ПЛАНШЕТ (макет 768) =================
+   Включается при ширине окна до 1099px. 1t = 1px макета планшета (ширина 768).
+   Остальные блоки переводим на планшет по мере макетов. */
+
+:root { --t: calc(100vw / 768); }
+/* расстояние между блоками на планшете — 90 */
+
+/* бургер и меню на весь экран на компьютере не показываем */
+.burger, .nav-full { display: none; }
+
+@media (max-width: 1099px) {
+  :root { --page-pad: calc(var(--t) * 20); }
+
+  /* ---------- шапка: логотип слева; справа «Записаться», потом бургер ---------- */
+  .header__logo img { width: calc(var(--t) * 142); height: calc(var(--t) * 77); }
+  .header__contacts { display: none; }                 /* телефон и адрес — в меню */
+  .header__info { gap: calc(var(--t) * 20); align-items: center; }
+  .menu__nav { display: none; }
+  .menu {
+    height: calc(var(--t) * 117);                      /* 20 + логотип 77 + 20 */
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .menu__end, .header__info { display: flex; align-items: center; gap: calc(var(--t) * 20); }
+
+  /* золотая кнопка 119×42, шрифт 15 */
+  .menu .btn, .header .btn, .menu__end .btn {
+    width: calc(var(--t) * 119); height: calc(var(--t) * 42);
+  }
+  .menu .btn .btn__svg, .header .btn .btn__svg { display: none; }
+  .menu .btn::after, .header .btn::after {
+    content: "ЗАПИСАТЬСЯ";
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-ui); font-size: calc(var(--t) * 15); line-height: 1;
+    color: var(--gold);
+    transition: background-color .3s ease, color .3s ease;
+  }
+  .menu .btn:hover::after, .header .btn:hover::after,
+  .menu .btn:focus-visible::after, .header .btn:focus-visible::after { background: var(--gold); color: #fff; }
+
+  /* три полоски */
+  .burger {
+    display: flex; flex-direction: column; justify-content: center; gap: calc(var(--t) * 8);
+    width: calc(var(--t) * 30); height: calc(var(--t) * 42);
+    padding: 0; border: 0; background: none; cursor: pointer;
+    color: inherit; pointer-events: auto;
+  }
+  .burger span { display: block; height: max(1px, calc(var(--t) * 1.2)); background: currentColor; }
+  .burger:focus-visible { outline: 1px solid currentColor; outline-offset: calc(var(--t) * 4); }
+  .burger, .header .burger, .menu .burger, .menu.is-over .burger { color: var(--gold); }   /* полоски золотые, как кнопка */
+
+  /* ---------- меню на весь экран ---------- */
+  .nav-full {
+    display: flex; flex-direction: column;
+    position: fixed; inset: 0; z-index: 200;
+    padding: var(--page-pad);
+    background: #fff; color: #000;
+    overflow-y: auto;
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility 0s .3s;
+  }
+  .nav-full.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s; }
+  .nav-full__top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .nav-full__close {
+    position: relative;
+    width: calc(var(--t) * 30); height: calc(var(--t) * 42);
+    padding: 0; border: 0; background: none; cursor: pointer; color: var(--gold);
+  }
+  .nav-full__close::before, .nav-full__close::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    height: max(1px, calc(var(--t) * 1.2)); background: currentColor;
+  }
+  .nav-full__close::before { transform: rotate(45deg); }
+  .nav-full__close::after  { transform: rotate(-45deg); }
+  .nav-full__links { display: flex; flex-direction: column; gap: calc(var(--t) * 14); margin-top: calc(var(--t) * 80); }
+  .nav-full__links a {
+    align-self: flex-start;
+    font-family: var(--font-display); font-weight: 300;
+    font-size: calc(var(--t) * 40); line-height: 1.05; color: #000;
+    transition: color .3s ease;
+  }
+  .nav-full__links a[aria-current="page"], .nav-full__links a:hover { color: var(--gold); }
+  .nav-full__foot { margin-top: auto; padding-top: calc(var(--t) * 60); }
+  .nav-full__info { display: flex; flex-direction: column; gap: calc(var(--t) * 6); font-family: var(--font-ui); font-size: calc(var(--t) * 15); line-height: 1.2; }
+  .nav-full__info address { font-style: normal; }
+
+  /* кнопка на всю ширину блока: высота 42, шрифт 15 — общее правило для кнопок на планшете */
+  .btn-wide {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: calc(var(--t) * 42);
+    margin-top: calc(var(--t) * 32);
+    border: var(--bw) solid var(--gold);
+    font-family: var(--font-ui); font-size: calc(var(--t) * 15); line-height: 1;
+    text-transform: uppercase; color: var(--gold);
+    transition: background-color .3s ease, color .3s ease;
+  }
+  .btn-wide:hover, .btn-wide:focus-visible { background: var(--gold); color: #fff; outline: none; }
+
+  html.nav-locked, html.nav-locked body { overflow: hidden; }
+}
+
+@media (max-width: 1099px) and (prefers-reduced-motion: reduce) {
+  .nav-full, .nav-full.is-open { transition: none; }
+}
+
+/* бургер прячется и появляется вместе с кнопкой «Записаться» */
+.menu__end { display: contents; }                      /* на компьютере обёртка не влияет на сетку меню */
+@media (max-width: 1099px) {
+  .menu__end { display: flex; }
+  /* внутренние страницы: меню прячется при прокрутке вниз */
+  .menu.is-hidden .burger { opacity: 0; pointer-events: none; }
+  .menu.is-hidden:focus-within .burger { opacity: 1; pointer-events: auto; }
+  /* главная: верхнее меню и копия над цитатой */
+  html.home .menu .burger { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  html.home .menu.is-shown .burger, html.home .menu:focus-within .burger { opacity: 1; pointer-events: auto; transition: opacity .06s linear; }
+  html.home .menu.is-jump .burger { transition: none !important; }
+  html.home .menu--dock .burger { opacity: 1; transform: translateY(-100%); transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+  html.home .menu--dock.is-dropped .burger { transform: none; pointer-events: auto; }
+}
+
+/* ---------- главная: первый экран с видео на весь экран ---------- */
+@media (max-width: 1099px) {
+  .hero { aspect-ratio: auto; height: 100vh; height: 100svh; }
+  .hero__words { top: 50%; transform: translateY(-50%); font-size: calc(var(--t) * 36); }   /* слова каждое на своём месте (слева, по центру, справа), строка — ровно по середине экрана по высоте */
+}
+
+/* ---------- главная: цитата (сетка 8 колонок по 73.5, промежуток 20) ---------- */
+@media (max-width: 1099px) {
+  .quote {
+    min-height: 0;
+    padding: calc(var(--t) * 138) var(--page-pad) calc(var(--t) * 90);   /* как в макете: фото на 138 от верха (≈20 под меню); 90 до следующего блока */
+  }
+  .quote__photo, .quote__text, .quote__author { position: static; }
+  .quote__photo { width: calc(var(--t) * 261); height: calc(var(--t) * 349); }   /* 3 колонки */
+  .quote__text {
+    margin-top: calc(var(--t) * 32);   /* фото → цитата */
+    font-size: calc(var(--t) * 40); line-height: 1.04;
+    white-space: normal;
+    text-indent: calc(var(--t) * 93.5);   /* первая строка — со 2-й колонки */
+  }
+  .quote__line, .quote__line--first { display: inline; padding-left: 0; }
+  .quote__author { margin-top: calc(var(--t) * 20); }   /* цитата → подпись */
+  .quote__name { font-size: calc(var(--t) * 14); }
+  .quote__role { font-size: calc(var(--t) * 12); margin-top: 0; }
+}
+
+/* ---------- главная: «О студии» — слева текст, справа видео 354×630 (4 колонки);
+   фото 2 колонки в 20 от видео и ниже него: листаем — видео едет вниз и «докатывается» до фото ---------- */
+@media (max-width: 1099px) {
+  .about {
+    height: auto;
+    display: grid;
+    grid-template-columns: calc(var(--t) * 354) calc(var(--t) * 354);
+    column-gap: calc(var(--t) * 20);
+    align-items: start;
+    padding: 0 var(--page-pad);
+  }
+  .about__intro { position: static; grid-column: 1; grid-row: 1; width: auto; }
+  .about__label { font-size: calc(var(--t) * 12); }
+  .about__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+  .about__text { margin-top: calc(var(--t) * 32); font-size: calc(var(--t) * 16); }
+  .about__fig {
+    grid-column: 1; grid-row: 1; justify-self: end;
+    position: static; margin: calc(var(--t) * 560) 0 0;   /* верх фото — у низа видео */
+    width: calc(var(--t) * 167);                          /* 2 колонки */
+  }
+  .about__pic { width: 100%; height: calc(var(--t) * 238); }
+  .about__cap { margin-top: calc(var(--t) * 11); font-size: calc(var(--t) * 14); }
+  .about__video {
+    grid-column: 2; grid-row: 1;
+    position: sticky; top: 0;                             /* начинает ехать, только когда верх видео дошёл до верха экрана; едет, пока низ видео не дойдёт до низа подписи */
+    left: auto; width: calc(var(--t) * 354); height: calc(var(--t) * 630);
+  }
+}
+
+/* ---------- главная: «Забота в каждой детали» — фото 728×767 на всю рабочую область, под ним список ---------- */
+@media (max-width: 1099px) {
+  html.home .care { margin-top: calc(var(--t) * 90); }
+  html.home .care__title { margin-bottom: calc(var(--t) * 32); font-size: calc(var(--t) * 30); }
+  html.home .care__photos { width: calc(var(--t) * 728); }          /* высоту ставит скрипт (767, на низком экране меньше) */
+  html.home .care__list { left: var(--page-pad); padding-bottom: calc(var(--t) * 20); }   /* top ставит скрипт: 32 под фото; 20 между пунктами */
+  html.home .care__item, html.home .care__bodyin { width: calc(var(--t) * 728); }
+  html.home .care__head { grid-template-columns: calc(var(--t) * 93.5) auto; font-size: calc(var(--t) * 24); line-height: 1.2; }   /* название со 2-й колонки */
+  html.home .care__bodyin { padding: calc(var(--t) * 16) calc(var(--t) * 167) 0 calc(var(--t) * 93.5); transform: translateY(calc(var(--t) * 10)); }
+  html.home .care__bodyin p { font-size: calc(var(--t) * 14); line-height: 1.2; }
+}
+
+/* ---------- главная: «Наша философия» (как цитата) и видео на всю ширину ---------- */
+@media (max-width: 1099px) {
+  .philo { display: block; margin-top: calc(var(--t) * 90); padding: 0 var(--page-pad) calc(var(--t) * 60); }
+  .philo__label { margin: 0; font-size: calc(var(--t) * 12); }
+  .philo__text {
+    margin: calc(var(--t) * 32) 0 0;   /* от подписи до текста */
+    text-indent: calc(var(--t) * 93.5);   /* первая строка — со 2-й колонки */
+    font-size: calc(var(--t) * 40); line-height: 1.04;
+  }
+  .drop { height: calc(var(--t) * 576); }   /* на всю ширину экрана, 768×576 */
+}
+
+/* ---------- главная: «Направления студии» (тёмный блок) ----------
+   фото 447×813 (5 колонок) + описание 260.5 (3 колонки); кнопка — под рядом на всю ширину */
+@media (max-width: 1099px) {
+  .svc { padding: calc(var(--t) * 60) var(--page-pad); }
+  .svc__label { font-size: calc(var(--t) * 12); }
+  .svc__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); line-height: 1.05; }
+  .svc__row {
+    display: grid;
+    grid-template-columns: calc(var(--t) * 447) calc(var(--t) * 261);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: calc(var(--t) * 20);
+    margin-top: calc(var(--t) * 32);
+  }
+  .svc__row + .svc__row { margin-top: calc(var(--t) * 60); }
+  .svc__info, .svc__row--rev .svc__info { display: contents; }
+  .svc__photo { grid-column: 1; grid-row: 1 / 4; width: auto; height: calc(var(--t) * 813); }
+  .svc__name { grid-column: 2; grid-row: 1; font-size: calc(var(--t) * 24); }
+  .svc__text, .svc__row--rev .svc__text { grid-column: 2; grid-row: 2; max-width: none; margin-top: calc(var(--t) * 32); font-size: calc(var(--t) * 14); line-height: 1.2; }
+  .svc__prices { grid-column: 2; grid-row: 3; align-self: end; margin-top: calc(var(--t) * 24); }   /* цены — внизу, у низа фото */
+  .svc__prices li { padding: calc(var(--t) * 10) 0; font-size: calc(var(--t) * 13); gap: calc(var(--t) * 12); }
+  .svc__btn {                                       /* кнопка на всю ширину: 42, шрифт 15 */
+    grid-column: 1 / -1; grid-row: 4;
+    height: calc(var(--t) * 42); margin-top: calc(var(--t) * 32);
+    font-size: calc(var(--t) * 15);
+  }
+  /* второй ряд «Обучение»: текст слева, фото справа */
+  .svc__row--rev { grid-template-columns: calc(var(--t) * 261) calc(var(--t) * 447); }
+  .svc__row--rev .svc__photo { grid-column: 2; }
+  .svc__row--rev .svc__name, .svc__row--rev .svc__text { grid-column: 1; }
+}
+
+/* ---------- главная: «Более 500 клиенток» ---------- */
+@media (max-width: 1099px) {
+  .clients { padding: calc(var(--t) * 60) var(--page-pad) calc(var(--t) * 90); }   /* 60 от тёмного блока; 90 до «Портфолио» */
+  .clients__title { font-size: calc(var(--t) * 30); }
+  .clients__faces {
+    margin: calc(var(--t) * -29.5) calc(var(--t) * 12) calc(var(--t) * -29.5) calc(var(--t) * 16);
+    transform: translateY(calc(var(--t) * -10));
+  }
+  .clients__face { width: calc(var(--t) * 59); height: calc(var(--t) * 59); }   /* круги 59×59 */
+  .clients__face + .clients__face { margin-left: calc(var(--t) * -16.5); }
+  .clients__btn {
+    width: 100%; height: calc(var(--t) * 42);
+    margin-top: calc(var(--t) * 32);
+    font-size: calc(var(--t) * 15);
+  }
+}
+
+/* ---------- главная: «Портфолио» — большое 446×630 + маленькое 167×281 в 20;
+   маленькое ниже, большое при прокрутке «докатывается» до него (как в «О студии»); кнопка снизу ---------- */
+@media (max-width: 1099px) {
+  .pf { padding: 0 var(--page-pad) calc(var(--t) * 60); }
+  .pf__label { font-size: calc(var(--t) * 12); }
+  .pf__grid {
+    display: grid;
+    grid-template-columns: calc(var(--t) * 447) calc(var(--t) * 167);
+    column-gap: calc(var(--t) * 20);
+    align-items: start;
+    margin-top: calc(var(--t) * 32);
+    padding-bottom: calc(var(--t) * (32 + 42));   /* место под кнопку: большое фото останавливается над ним */
+  }
+  .pf__big { grid-column: 1; grid-row: 1; position: sticky; top: 0; width: auto; height: calc(var(--t) * 630); }
+  .pf__side { grid-column: 2; grid-row: 1; position: static; width: auto; margin-top: calc(var(--t) * 560); }
+  .pf__pic { width: 100%; height: calc(var(--t) * 281); }
+  .pf__cap { font-size: calc(var(--t) * 14); }
+  .pf__btn {                                    /* кнопка на всю ширину под фото: 42, шрифт 15, 32 от подписи */
+    position: absolute; left: 0; right: 0; bottom: 0;
+    width: auto; height: calc(var(--t) * 42);
+    font-size: calc(var(--t) * 15);
+  }
+}
+@media (max-width: 1099px) {
+  .clients__btn, .pf__btn { text-transform: uppercase; }   /* все кнопки на планшете — капсом, как в макете */
+}
+
+/* ---------- главная: «Наши преимущества» — по одному пункту: фото 728×515 на всю ширину, под ним название и текст;
+   пункты сменяются сами (линия-таймер сверху); нажатие справа — следующий, слева — предыдущий (как на odyssee) ---------- */
+@media (max-width: 1099px) {
+  .adv { padding: calc(var(--t) * 60) var(--page-pad); }
+  .adv__label { font-size: calc(var(--t) * 12); }
+  .adv__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+  .adv__line { height: max(1px, calc(var(--t) * 2)); margin-top: calc(var(--t) * 32); }
+  .adv__list {
+    display: grid; grid-template-columns: 100%; gap: 0; margin-top: calc(var(--t) * 32);
+    cursor: pointer; user-select: none; -webkit-user-select: none;
+  }
+  .adv__item { grid-area: 1 / 1; opacity: 0; transition: opacity .7s ease; }   /* виден только активный пункт; смена — мягкое проявление, без сдвига */
+  .adv__item.is-active { opacity: 1; }
+  .adv__pic { height: calc(var(--t) * 515); }
+  .adv__pic::after { display: none; }
+  .adv__head { margin-top: calc(var(--t) * 32); font-size: calc(var(--t) * 24); color: #fff; }
+  .adv__num { width: calc(var(--t) * 93.5); }   /* название — со 2-й колонки */
+  .adv__text {
+    max-width: calc(var(--t) * 467.5);   /* ширина как у текста в «Заботе» */
+    margin: calc(var(--t) * 32) 0 0 calc(var(--t) * 93.5);
+    font-size: calc(var(--t) * 16); line-height: 1.2;   /* как текст в «О студии» */
+    opacity: 1;
+  }
+}
+
+/* ---------- главная: «Наши ценности» — как «Забота»: фото 728×767 на всю ширину, под ним список ---------- */
+@media (max-width: 1099px) {
+  .val { padding-top: calc(var(--t) * 10); }                  /* 60 (низ «Преимуществ») + 10 + 20 (отступ закреплённой части) = 90 */
+  .val__label { margin-bottom: calc(var(--t) * 32); font-size: calc(var(--t) * 12); }
+  .val__photos { width: calc(var(--t) * 728); }               /* высоту ставит скрипт (767, на низком экране меньше) */
+  .val__list { left: var(--page-pad); padding-bottom: calc(var(--t) * 20); }   /* top ставит скрипт: 32 под фото; 20 между пунктами */
+  .val__item, .val__bodyin { width: calc(var(--t) * 728); }
+  .val__head { grid-template-columns: calc(var(--t) * 93.5) auto; font-size: calc(var(--t) * 24); line-height: 1.2; }
+  .val__bodyin { padding: calc(var(--t) * 16) calc(var(--t) * 167) 0 calc(var(--t) * 93.5); transform: translateY(calc(var(--t) * 10)); }
+  .val__bodyin p { font-size: calc(var(--t) * 14); line-height: 1.2; }
+  .val__gap { height: calc(var(--t) * 60); }                  /* 60 чёрного до «О мастере» */
+}
+
+/* ---------- главная: «О мастере» — слева роль, справа фото 447×630; ниже табы, текст и кнопка на всю ширину ----------
+   табы: две половины, тонкая линия во всю ширину, чёрный отрезок под выбранной половиной */
+@media (max-width: 1099px) {
+  .mst { padding: calc(var(--t) * 60) var(--page-pad) 0; }
+  .mst__label { font-size: calc(var(--t) * 12); }
+  .mst__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+  .mst__row {
+    display: grid;
+    grid-template-columns: calc(var(--t) * 260.5) calc(var(--t) * 447);
+    column-gap: calc(var(--t) * 20);
+    margin-top: calc(var(--t) * 32);
+  }
+  .mst__role { grid-column: 1; grid-row: 1; width: auto; margin: 0; font-size: calc(var(--t) * 14); }
+  .mst__fig { display: contents; }
+  .mst__pic { grid-column: 2; grid-row: 1; height: calc(var(--t) * 630); }
+  .mst__info { grid-column: 1 / -1; grid-row: 2; margin: calc(var(--t) * 60) 0 0; }
+  .mst__tabs { gap: 0; }                         /* две половины на всю ширину, название — по центру своей половины */
+  .mst__tab, .mst__tab:last-of-type { flex: 1 1 0; text-align: center; padding: 0 0 calc(var(--t) * 12); font-size: calc(var(--t) * 20); }
+  .mst__line { height: 1px; }
+  .mst__panels { margin-top: calc(var(--t) * 32); }
+  .mst__panel { font-size: calc(var(--t) * 16); }
+  .mst__btn {                                    /* кнопка видна всегда: под текстом, на всю ширину, 42, шрифт 15 */
+    grid-column: 1 / -1; grid-row: 3;
+    position: static; opacity: 1;
+    height: calc(var(--t) * 42); margin-top: calc(var(--t) * 32);
+    border: var(--bw) solid #000; background: transparent; color: #000;
+    font-size: calc(var(--t) * 15); text-transform: uppercase;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  .mst__btn:hover, .mst__btn:focus-visible { background: #000; color: #fff; }
+}
+@media (max-width: 1099px) {
+  .mst__br { display: none; }   /* на планшете текст списка идёт до конца строки, без ручного переноса */
+}
+
+/* ---------- главная: FAQ — подпись и заголовок сверху, вопросы на всю ширину ---------- */
+.faq__title--t { display: none; }                       /* заголовок есть только на планшете (на компьютере — одна подпись «FAQ») */
+@media (max-width: 1099px) {
+  .faq { display: block; padding: calc(var(--t) * 90) var(--page-pad) calc(var(--t) * 60); }   /* 90 от кнопки «О мастере», 60 до подвала */
+  .faq__intro { width: auto; }
+  .faq__label { font-size: calc(var(--t) * 12); }
+  .faq__title--t { display: block; margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+  .faq__list { margin-top: calc(var(--t) * 32); }
+  .faq__q { gap: calc(var(--t) * 20); padding: calc(var(--t) * 16) 0; font-size: calc(var(--t) * 20); line-height: 1.2; }
+  .faq__item:first-child .faq__q { padding-top: 0; }   /* как на компьютере: линия только под вопросами, первый вопрос — сразу под заголовком */
+  .faq__icon { font-size: calc(var(--t) * 14); }
+  .faq__a p { max-width: calc(var(--t) * 641); padding: calc(var(--t) * 4) 0 calc(var(--t) * 24); font-size: calc(var(--t) * 16); }   /* текст до 7-й колонки */
+}
+
+/* ---------- подвал (на всех страницах): меню в две колонки, логотип по центру, контакты справа; внизу три подписи в две строки ----------
+   шрифт 12 (10 на планшете читается с трудом) */
+@media (max-width: 1099px) {
+  .ftr { font-size: calc(var(--t) * 12); line-height: 1.6; }
+  .ftr__top { min-height: calc(var(--t) * 150); }
+  .ftr__nav { grid-template-columns: calc(var(--t) * 93.5) auto; column-gap: 0; }   /* вторая колонка — со 2-й колонки сетки */
+  .ftr__logo img { width: calc(var(--t) * 142); height: calc(var(--t) * 77); }
+  .ftr__contacts { max-width: calc(var(--t) * 250); }   /* адрес в две строки, не наезжает на логотип */
+  .ftr__bottom { margin-top: calc(var(--t) * 30); align-items: end; line-height: 1.3; }
+  .ftr__bottom > * { max-width: calc(var(--t) * 200); }
+  .ftr__bottom > :nth-child(3) { justify-self: end; }
+}
+
+/* ================= ТЕЛЕФОН (макет 390) =================
+   Включается при ширине окна до 599px. 1m = 1px макета телефона (ширина 390). Сетка 6 колонок, поля 16.
+   Правила планшета действуют и здесь; ниже — только то, что на телефоне иначе. */
+:root { --m: min(calc(100vw / 390), 1.1px); }   /* на широких «телефонных» окнах (430–599, напр. панель сбоку) не раздуваем шапку и шрифты больше чем ×1.1 */
+@media (max-width: 599px) {
+  :root { --page-pad: calc(var(--m) * 16); }
+
+  /* шапка: логотип 142×77; справа золотая кнопка 101×32 (шрифт 13), через 30 — три полоски */
+  .header__logo img { width: calc(var(--m) * 142); height: calc(var(--m) * 77); }
+  .menu { height: calc(var(--m) * (16 + 77 + 16)); }
+  .menu__end, .header__info { gap: calc(var(--m) * 30); }
+  .menu .btn, .header .btn, .menu__end .btn { width: calc(var(--m) * 101); height: calc(var(--m) * 32); }
+  .menu .btn::after, .header .btn::after { font-size: calc(var(--m) * 13); }
+  .burger { width: calc(var(--m) * 25); height: calc(var(--m) * 32); gap: calc(var(--m) * 7); }
+  .nav-full__close { width: calc(var(--m) * 25); height: calc(var(--m) * 32); }
+  .nav-full__links { margin-top: calc(var(--m) * 60); gap: calc(var(--m) * 10); }
+  .nav-full__links a { font-size: calc(var(--m) * 30); }
+  .nav-full__info { font-size: calc(var(--m) * 13); }
+  .btn-wide { height: calc(var(--m) * 42); font-size: calc(var(--m) * 15); }
+
+  /* первый экран: слова от левого поля (16), крупнее; «Удивлять.» — на второй строке */
+  .hero__words {
+    display: block; text-align: left;
+    top: auto; bottom: calc(var(--m) * 150); transform: none;   /* ниже лица — на уровне подбородка и плеч, не на глазах */
+    font-size: calc(var(--m) * 30); line-height: 1.15;
+  }
+  .hero__words span:last-child { display: block; justify-self: start; }
+  .hero__words span { text-shadow: 0 0 calc(var(--m) * 40) rgba(0, 0, 0, .5); }
+}
+
+/* ---------- телефон: цитата. Сетка 6 колонок по 46.33, промежуток 16 ----------
+   отступы на телефоне: 16 под меню, 24 от фото до цитаты, 16 до подписи, 60 между блоками */
+@media (max-width: 599px) {
+  .quote { padding: calc(var(--m) * (109 + 16)) var(--page-pad) calc(var(--m) * 60); }
+  .quote__photo { width: calc(var(--m) * 169); height: calc(var(--m) * 226); }
+  .quote__text { margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 24); line-height: 1.08; text-indent: calc(var(--m) * 62.33); }   /* первая строка — со 2-й колонки */
+  .quote__author { margin-top: calc(var(--m) * 16); }
+  .quote__name { font-size: calc(var(--m) * 12); }
+  .quote__role { font-size: calc(var(--m) * 10); }
+}
+
+/* ---------- телефон: «О студии» — всё друг под другом: текст, видео 358×530, маленькое фото 169×241 с подписью ---------- */
+@media (max-width: 599px) {
+  .about { grid-template-columns: 100%; }
+  .about__label { font-size: calc(var(--m) * 10); }
+  .about__title { margin-top: calc(var(--m) * 6); font-size: calc(var(--m) * 24); }
+  .about__text { margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 16); }
+  .about__video { grid-column: 1; grid-row: 2; position: static; width: 100%; height: calc(var(--m) * 530); margin-top: calc(var(--m) * 24); }
+  .about__fig { grid-column: 1; grid-row: 3; justify-self: start; margin: calc(var(--m) * 16) 0 0; width: calc(var(--m) * 169); }
+  .about__pic { height: calc(var(--m) * 241); }
+  .about__cap { margin-top: calc(var(--m) * 10); font-size: calc(var(--m) * 12); }
+}
+@media (max-width: 599px) {
+  html.home .care { margin-top: calc(var(--m) * 60); }   /* 60 между блоками на телефоне */
+}
+
+/* ---------- телефон: «Забота» — три карточки друг под другом (фото, под ним пункт и текст), обычная прокрутка ---------- */
+@media (max-width: 599px) {
+  html.home .care__title { margin-bottom: calc(var(--m) * 24); font-size: calc(var(--m) * 24); white-space: normal; }
+  html.home .care__track { height: auto !important; }
+  html.home .care__pin { position: static; }
+  html.home .care__stage { display: flex; flex-direction: column; height: auto !important; padding: 0 var(--page-pad); }
+  html.home .care__photos, html.home .care__strip, html.home .care__list { display: contents; }
+  html.home .care__strip img { width: 100%; height: calc(var(--m) * 376); }
+  html.home .care__strip img:nth-child(1) { order: 1; }
+  html.home .care__strip img:nth-child(2) { order: 3; margin-top: calc(var(--m) * 40); }
+  html.home .care__strip img:nth-child(3) { order: 5; margin-top: calc(var(--m) * 40); }
+  html.home .care__item:nth-child(1) { order: 2; }
+  html.home .care__item:nth-child(2) { order: 4; }
+  html.home .care__item:nth-child(3) { order: 6; }
+  html.home .care__item {
+    position: static; width: auto; margin-top: calc(var(--m) * 20);
+    transform: none !important; opacity: 1 !important; transition: none !important;
+  }
+  html.home .care__head { grid-template-columns: calc(var(--m) * 62.33) auto; font-size: calc(var(--m) * 20); }   /* название — со 2-й колонки */
+  html.home .care__name { white-space: normal; }
+  html.home .care__bodyin {
+    width: auto; padding: calc(var(--m) * 16) 0 0 calc(var(--m) * 62.33);
+    opacity: 1 !important; transform: none !important; pointer-events: auto; transition: none !important;
+  }
+  html.home .care__bodyin p { font-size: calc(var(--m) * 14); opacity: .8; }
+}
+
+/* ---------- телефон: «Наша философия» и видео ---------- */
+@media (max-width: 599px) {
+  .philo { margin-top: calc(var(--m) * 60); padding-bottom: calc(var(--m) * 32); }
+  .philo__label { font-size: calc(var(--m) * 10); }
+  .philo__text { margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 24); line-height: 1.12; text-indent: calc(var(--m) * 62.33); }   /* первая строка — со 2-й колонки */
+  .drop { height: calc(var(--m) * 520); }   /* на всю ширину экрана, 390×520 */
+}
+
+/* ---------- телефон: «Направления студии» — всё в одну колонку ----------
+   1-й ряд: фото 358×477, название, текст, цены, кнопка; 2-й ряд: название, текст, фото, кнопка */
+@media (max-width: 599px) {
+  .svc { padding: calc(var(--m) * 60) var(--page-pad); }
+  .svc__label { font-size: calc(var(--m) * 10); }
+  .svc__title { margin-top: calc(var(--m) * 6); font-size: calc(var(--m) * 24); }
+  .svc__row, .svc__row--rev { grid-template-columns: 100%; grid-template-rows: none; margin-top: calc(var(--m) * 24); }
+  .svc__row + .svc__row { margin-top: calc(var(--m) * 48); }
+  .svc__row > *, .svc__row .svc__info > *, .svc__row--rev .svc__info > * { grid-column: 1 !important; grid-row: auto !important; }
+  .svc__photo { height: calc(var(--m) * 477); }
+  .svc__name { font-size: calc(var(--m) * 20); }
+  .svc__text, .svc__row--rev .svc__text { margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 14); }
+  .svc__prices { margin-top: calc(var(--m) * 32); align-self: auto; }
+  .svc__prices li { padding: calc(var(--m) * 10) 0; font-size: calc(var(--m) * 13); gap: calc(var(--m) * 12); }
+  .svc__btn { height: calc(var(--m) * 46); margin-top: calc(var(--m) * 20); font-size: calc(var(--m) * 16); }
+  /* порядок: 1-й ряд — фото сверху; 2-й ряд — фото после текста */
+  .svc__row .svc__photo { order: 1; }
+  .svc__row .svc__name { order: 2; margin-top: calc(var(--m) * 24); }
+  .svc__row .svc__text { order: 3; }
+  .svc__row .svc__prices { order: 4; }
+  .svc__row .svc__btn { order: 6; }
+  .svc__row--rev .svc__name { order: 1; margin-top: 0; }
+  .svc__row--rev .svc__text { order: 2; }
+  .svc__row--rev .svc__photo { order: 3; margin-top: calc(var(--m) * 24); }
+}
+@media (max-width: 599px) {
+  .svc__title br { display: none; }   /* на телефоне заголовок переносится сам */
+}
+
+/* ---------- телефон: «Более 500 клиенток» ---------- */
+@media (max-width: 599px) {
+  .clients { padding: calc(var(--m) * 60) var(--page-pad); }
+  .clients__title { font-size: calc(var(--m) * 24); line-height: 1.3; }
+  .clients__faces {
+    margin: calc(var(--m) * -24) calc(var(--m) * 8) calc(var(--m) * -24) calc(var(--m) * 10);
+    transform: translateY(calc(var(--m) * -7));
+  }
+  .clients__face { width: calc(var(--m) * 48); height: calc(var(--m) * 48); }
+  .clients__face + .clients__face { margin-left: calc(var(--m) * -13); }
+  .clients__btn { height: calc(var(--m) * 46); margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 16); }
+}
+.clients__brm { display: none; }                       /* перенос после кругов — только на телефоне */
+@media (max-width: 599px) {
+  .clients__brm { display: inline; }
+  .clients__brd { display: none; }
+  .clients__faces { margin-right: 0; }
+}
+
+/* ---------- телефон: «Портфолио» — большое фото 358×528, под ним справа маленькое 169×241 с подписью, кнопка ---------- */
+@media (max-width: 599px) {
+  .pf { padding: 0 var(--page-pad) calc(var(--m) * 60); }
+  .pf__label { font-size: calc(var(--m) * 10); }
+  .pf__grid { grid-template-columns: 100%; margin-top: calc(var(--m) * 24); padding-bottom: 0; }
+  .pf__big { grid-column: 1; grid-row: 1; position: relative; height: calc(var(--m) * 528); }
+  .pf__side { grid-column: 1; grid-row: 2; justify-self: end; width: calc(var(--m) * 169); margin-top: calc(var(--m) * 20); }
+  .pf__pic { height: calc(var(--m) * 241); }
+  .pf__cap { margin-top: calc(var(--m) * 12); font-size: calc(var(--m) * 12); }
+  .pf__btn {
+    grid-column: 1; grid-row: 3; position: static; width: 100%;
+    height: calc(var(--m) * 46); margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 16);
+  }
+}
+
+/* ---------- телефон: «Наши преимущества» — фото 358×254 (как на других экранах), под ним пункт ---------- */
+@media (max-width: 599px) {
+  .adv { padding: calc(var(--m) * 60) var(--page-pad); }
+  .adv__label { font-size: calc(var(--m) * 10); }
+  .adv__title { margin-top: calc(var(--m) * 6); font-size: calc(var(--m) * 24); }
+  .adv__line { margin-top: calc(var(--m) * 24); }
+  .adv__list { margin-top: calc(var(--m) * 24); }
+  .adv__pic { height: calc(var(--m) * 254); }   /* та же пропорция, что на компьютере и планшете (≈1.41:1) — фото целиком, без сильной обрезки */
+  .adv__head { margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 20); }
+  .adv__num { width: calc(var(--m) * 62.33); }
+  .adv__text { max-width: none; margin: calc(var(--m) * 16) 0 0 calc(var(--m) * 62.33); font-size: calc(var(--m) * 14); }
+}
+
+/* ---------- телефон: «Наши ценности» — как «Забота»: три карточки друг под другом, обычная прокрутка ---------- */
+@media (max-width: 599px) {
+  .val { padding-top: calc(var(--m) * 0); }
+  .val__label { margin-bottom: calc(var(--m) * 24); font-size: calc(var(--m) * 10); }
+  .val__track { height: auto !important; }
+  .val__pin { position: static; padding-top: 0; }
+  .val__stage { display: flex; flex-direction: column; height: auto !important; padding: 0 var(--page-pad); }
+  .val__photos, .val__strip, .val__list { display: contents; }
+  .val__strip img { width: 100%; height: calc(var(--m) * 376); }
+  .val__strip img:nth-child(1) { order: 1; }
+  .val__strip img:nth-child(2) { order: 3; margin-top: calc(var(--m) * 40); }
+  .val__strip img:nth-child(3) { order: 5; margin-top: calc(var(--m) * 40); }
+  .val__item:nth-child(1) { order: 2; }
+  .val__item:nth-child(2) { order: 4; }
+  .val__item:nth-child(3) { order: 6; }
+  .val__item { position: static; width: auto; margin-top: calc(var(--m) * 20); transform: none !important; opacity: 1 !important; transition: none !important; }
+  .val__head { grid-template-columns: calc(var(--m) * 62.33) auto; font-size: calc(var(--m) * 20); }
+  .val__name { white-space: normal; }
+  .val__bodyin { width: auto; padding: calc(var(--m) * 16) 0 0 calc(var(--m) * 62.33); opacity: 1 !important; transform: none !important; pointer-events: auto; transition: none !important; }
+  .val__bodyin p { font-size: calc(var(--m) * 14); }
+  .val__gap { height: calc(var(--m) * 60); }
+}
+
+/* ---------- телефон: «О мастере» — фото 358×497 (целиком, без обрезки), подпись, табы, текст, кнопка ----------
+   табы: две половины, Ramillas 18, тонкая линия, отрезок под выбранной половиной */
+@media (max-width: 599px) {
+  .mst { padding-top: calc(var(--m) * 60); }
+  .mst__label { font-size: calc(var(--m) * 10); }
+  .mst__title { font-size: calc(var(--m) * 24); }
+  .mst__row { grid-template-columns: 100%; margin-top: calc(var(--m) * 24); }
+  .mst__pic { grid-column: 1; grid-row: 1; height: calc(var(--m) * 497); }
+  .mst__role { grid-column: 1; grid-row: 2; margin-top: calc(var(--m) * 12); font-size: calc(var(--m) * 12); }
+  .mst__info { grid-column: 1; grid-row: 3; margin-top: calc(var(--m) * 40); }
+  .mst__tab, .mst__tab:last-of-type { font-size: calc(var(--m) * 16); padding-bottom: calc(var(--m) * 12); white-space: nowrap; }   /* тем же шрифтом, что на планшете и компьютере; 16 — оба названия влезают в свои половины */
+  .mst__panels { margin-top: calc(var(--m) * 24); }
+  .mst__panel { font-size: calc(var(--m) * 14); }
+  .mst__btn { grid-column: 1; grid-row: 4; height: calc(var(--m) * 46); margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 16); }
+}
+/* «О мастере» на планшете и телефоне: кнопка «Записаться к Елене» — поверх низа фото, видна всегда (как на компьютере, но без наведения).
+   Так она не зависит от длины текста: не прыгает при переключении табов и не оставляет пустоты под коротким списком */
+@media (max-width: 1099px) {
+  .mst__btn {
+    grid-column: 2; grid-row: 1; align-self: end; z-index: 1;
+    margin: 0; border: 0; background: #000; color: #fff;
+  }
+  .mst__btn:hover, .mst__btn:focus-visible { background: var(--gold); color: #fff; }
+}
+@media (max-width: 599px) {
+  .mst__btn { grid-column: 1; grid-row: 1; margin: 0; }
+}
+@media (max-width: 1099px) {
+  /* высота текста — по выбранному табу: под коротким списком нет пустоты до вопросов */
+  .mst__panel { display: none; }
+  .mst__panel.is-active { display: block; animation: mstIn .35s ease; }
+}
+@keyframes mstIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- телефон: FAQ ---------- */
+@media (max-width: 599px) {
+  .faq { padding: calc(var(--m) * 60) var(--page-pad); }
+  .faq__label { font-size: calc(var(--m) * 10); }
+  .faq__title--t { font-size: calc(var(--m) * 24); }
+  .faq__list { margin-top: calc(var(--m) * 24); }
+  .faq__q { gap: calc(var(--m) * 16); padding: calc(var(--m) * 14) 0; font-size: calc(var(--m) * 18); }
+  .faq__item:first-child .faq__q { padding-top: 0; }
+  .faq__icon { font-size: calc(var(--m) * 13); }
+  .faq__a p { max-width: none; padding: calc(var(--m) * 2) 0 calc(var(--m) * 20); font-size: calc(var(--m) * 14); }
+}
+
+/* ---------- телефон: подвал — всё в колонку: логотип, меню в две колонки, контакты, нижние подписи ---------- */
+@media (max-width: 599px) {
+  .ftr { padding: calc(var(--m) * 40) var(--page-pad) calc(var(--m) * 24); font-size: calc(var(--m) * 12); }
+  .ftr__top { flex-direction: column; gap: calc(var(--m) * 28); min-height: 0; }
+  .ftr__logo { position: static; order: -1; transform: none; align-self: flex-start; margin-bottom: calc(var(--m) * 28); }
+  .ftr__logo img { width: calc(var(--m) * 142); height: calc(var(--m) * 77); }
+  .ftr__nav { grid-template-columns: calc(var(--m) * 124.66) auto; }   /* вторая колонка — с 3-й колонки сетки */
+  .ftr__contacts { max-width: none; text-align: left; }
+  .ftr__bottom { grid-template-columns: 100%; gap: calc(var(--m) * 8); margin-top: calc(var(--m) * 40); }
+  .ftr__bottom > * { max-width: none; }
+  .ftr__bottom > :nth-child(2), .ftr__bottom > :nth-child(3) { text-align: left; justify-self: start; }
+}
+
+/* ================= ПОРТФОЛИО на планшете и телефоне =================
+   разделы — строкой под шапкой (на телефоне листаются вбок), «Лента / Сетка» — внизу справа на белой плашке */
+@media (max-width: 1099px) {
+  .cats {
+    top: calc(var(--t) * 117); left: 0; right: 0;
+    display: flex; gap: calc(var(--t) * 24);
+    padding: calc(var(--t) * 8) var(--page-pad) calc(var(--t) * 20);
+    background: #fff; overflow-x: auto; scrollbar-width: none;
+  }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats li + li { margin-top: 0; }
+  .cats .tog { font-size: calc(var(--t) * 18); line-height: 1.3; }
+  .views { right: var(--page-pad); bottom: var(--page-pad); gap: calc(var(--t) * 16); padding: calc(var(--t) * 6) calc(var(--t) * 12); background: #fff; }
+  .views .tog { font-size: calc(var(--t) * 16); line-height: 1.3; }
+  .grid { padding: calc(var(--t) * (117 + 52 + 8)) var(--page-pad) calc(var(--t) * 90); }
+  .grid__in { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--t) * 20); row-gap: calc(var(--t) * 20); }
+  .grid__item, .grid__item:nth-child(4n + 1) { grid-column: auto; }
+}
+@media (max-width: 599px) {
+  .cats { top: calc(var(--m) * 109); flex-wrap: wrap; overflow: visible; gap: calc(var(--m) * 6) calc(var(--m) * 20); padding: calc(var(--m) * 6) var(--page-pad) calc(var(--m) * 16); }   /* разделы в две строки — всё видно, ничего не упирается в край */
+  .cats .tog { font-size: calc(var(--m) * 16); }
+  .views { gap: calc(var(--m) * 14); padding: calc(var(--m) * 6) calc(var(--m) * 10); }
+  .views .tog { font-size: calc(var(--m) * 15); }
+  .grid { padding: calc(var(--m) * (109 + 70 + 6)) var(--page-pad) calc(var(--m) * 80); }
+  .grid__in { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--m) * 12); row-gap: calc(var(--m) * 12); }
+}
+@media (max-width: 1099px) {
+  /* «Лента / Сетка» — выше системной полоски iPhone (домашний индикатор) и нижней панели браузера */
+  .views { bottom: calc(var(--page-pad) + env(safe-area-inset-bottom, 0px)); }
+}
+/* портфолио, планшет — вариант «разделы слева столбиком, как на компьютере» (включается классом pf-side на body) */
+@media (min-width: 600px) and (max-width: 1099px) {
+  body.pf-side .cats {
+    top: calc(var(--t) * (117 + 40)); left: var(--page-pad); right: auto;
+    display: block; padding: 0; background: none; overflow: visible;
+  }
+  body.pf-side .cats li + li { margin-top: calc(var(--t) * 6); }
+  body.pf-side .grid { padding-top: calc(var(--t) * (117 + 20)); padding-left: calc(var(--t) * (20 + 167 + 20)); }
+  body.pf-side .grid__in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ================= УСЛУГИ: планшет ================= */
+@media (max-width: 1099px) {
+  main.pad-top { padding-top: calc(var(--t) * 117); }
+  .srv-hero { margin-top: calc(var(--t) * -117); height: calc(100vh + var(--t) * 400); height: calc(100svh + var(--t) * 400); }
+  .srv-hero__pin { top: 0; height: 100vh; height: 100svh; }
+  .srv-hero__words { top: 50%; transform: translateY(-50%); font-size: calc(var(--t) * 36); }   /* как на главной */
+  .srv-hero__words span, .srv-hero__lead { text-shadow: 0 0 calc(var(--t) * 60) rgba(0, 0, 0, .6); }
+  .srv-hero__text { left: var(--page-pad); right: var(--page-pad); width: auto; bottom: calc(var(--t) * 60); }
+  .srv-hero__lead { font-size: calc(var(--t) * 26); line-height: 1.1; text-indent: calc(var(--t) * 93.5); }
+
+  .srv-head { padding: calc(var(--t) * 90) var(--page-pad) 0; }
+  .srv-head__label { font-size: calc(var(--t) * 12); }
+  .srv-head__title { width: auto; margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); line-height: 1.05; }
+  .srv-head__title span { display: block; }   /* «красоты и уверенности» — второй строкой, как в макете */
+  .srv__stage { margin-top: calc(var(--t) * 32); }
+  .srv__photos { width: calc(var(--t) * 728); }          /* высоту ставит скрипт */
+  .srv__list { left: var(--page-pad); padding-bottom: calc(var(--t) * 20); }
+  .srv__item { width: calc(var(--t) * 728); }
+  .srv__head { grid-template-columns: calc(var(--t) * 93.5) auto; font-size: calc(var(--t) * 24); line-height: 1.2; }
+  .srv__bodyin { padding: calc(var(--t) * 16) calc(var(--t) * 167) 0 calc(var(--t) * 93.5); transform: translateY(calc(var(--t) * 10)); }
+  .srv__bodyin p, .srv__specs { font-size: calc(var(--t) * 14); }
+  .srv__specs { margin-top: calc(var(--t) * 12); padding-left: 0; }
+
+  .price { padding: calc(var(--t) * 90) var(--page-pad) 0; }
+  .price__label { font-size: calc(var(--t) * 12); }
+  .price__tabs { display: flex; justify-content: space-between; gap: calc(var(--t) * 16); margin-top: calc(var(--t) * 24); }
+  .price__tab { padding-bottom: calc(var(--t) * 12); font-size: calc(var(--t) * 16); }
+  .price__line { height: 1px; }
+  .price__panels { margin-top: calc(var(--t) * 24); }
+  .price__row { gap: calc(var(--t) * 24); padding: calc(var(--t) * 16) 0; }
+  .price__name { font-size: calc(var(--t) * 20); line-height: 1.2; }
+  .price__cost { font-size: calc(var(--t) * 16); }
+
+  .pig { padding: calc(var(--t) * 90) var(--page-pad) 0; }
+  .pig__label { font-size: calc(var(--t) * 12); }
+  .pig__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+  .pig__text { margin-top: calc(var(--t) * 32); width: calc(var(--t) * 541); font-size: calc(var(--t) * 16); }
+  .pig__photo { margin-top: calc(var(--t) * 40); height: calc(var(--t) * 432); }   /* на всю ширину экрана, 16 : 9 */
+
+  .tone { display: block; padding: calc(var(--t) * 60) var(--page-pad) calc(var(--t) * 90); }
+  .tone__pic { width: calc(var(--t) * 167); height: calc(var(--t) * 200); }
+  .tone__text { margin: calc(var(--t) * 32) 0 0; text-indent: calc(var(--t) * 93.5); font-size: calc(var(--t) * 30); }
+
+  .steps { padding: calc(var(--t) * 60) var(--page-pad); }
+  .steps__label { font-size: calc(var(--t) * 12); }
+  .steps__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+  .steps__line { height: max(1px, calc(var(--t) * 2)); margin-top: calc(var(--t) * 32); }
+  .steps__list { grid-template-columns: 100%; gap: 0; margin-top: calc(var(--t) * 32); cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .steps__item { grid-area: 1 / 1; opacity: 0; transition: opacity .7s ease; }   /* по одному этапу, мягкая смена — как «Преимущества» */
+  .steps__item.is-active { opacity: 1; }
+  .steps__pic { height: calc(var(--t) * 515); }
+  .steps__pic::after { display: none; }
+  .steps__head { margin-top: calc(var(--t) * 32); font-size: calc(var(--t) * 24); color: #fff; }
+  .steps__num { width: calc(var(--t) * 93.5); }
+  .steps__text { max-width: calc(var(--t) * 467.5); margin: calc(var(--t) * 32) 0 0 calc(var(--t) * 93.5); font-size: calc(var(--t) * 16); opacity: 1; }
+
+  .old { display: block; padding: calc(var(--t) * 90) var(--page-pad); }
+  .old__label { font-size: calc(var(--t) * 12); }
+  .old__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+  .old__text { margin-top: calc(var(--t) * 32); width: calc(var(--t) * 541); font-size: calc(var(--t) * 16); }
+  .old__fig { width: auto; margin-top: calc(var(--t) * 40); }
+  .old__pics { flex-direction: row; gap: calc(var(--t) * 20); height: calc(var(--t) * 446); }   /* было / стало — рядом */
+  .old__pics img { width: 50%; height: 100%; }
+  .old__cap { margin-top: calc(var(--t) * 12); font-size: calc(var(--t) * 14); }
+}
+
+/* ================= УСЛУГИ: телефон ================= */
+@media (max-width: 599px) {
+  main.pad-top { padding-top: calc(var(--m) * 109); }
+  .srv-hero { margin-top: calc(var(--m) * -109); height: calc(100vh + var(--m) * 300); height: calc(100svh + var(--m) * 300); }
+  .srv-hero__words { display: block; top: auto; bottom: calc(var(--m) * 150); transform: none; font-size: calc(var(--m) * 30); line-height: 1.15; white-space: normal; }   /* как «Улучшать…» на главной: ниже, не на лице */
+  .srv-hero__words span { display: block; justify-self: start; }
+  .srv-hero__text { bottom: calc(var(--m) * 40); }
+  .srv-hero__lead { font-size: calc(var(--m) * 20); text-indent: calc(var(--m) * 62.33); }
+
+  .srv-head { padding: calc(var(--m) * 60) var(--page-pad) 0; }
+  .srv-head__label { font-size: calc(var(--m) * 10); }
+  .srv-head__title { font-size: calc(var(--m) * 24); }
+  .srv-head__title span { display: inline; }
+  .srv__track { height: auto !important; }
+  .srv__pin { position: static; }
+  .srv__stage { display: flex; flex-direction: column; height: auto !important; margin-top: calc(var(--m) * 24); padding: 0 var(--page-pad); }
+  .srv__photos, .srv__strip, .srv__list { display: contents; }
+  .srv__strip img { width: 100%; height: calc(var(--m) * 376); }
+  .srv__strip img:nth-child(1) { order: 1; }
+  .srv__strip img:nth-child(2) { order: 3; margin-top: calc(var(--m) * 40); }
+  .srv__strip img:nth-child(3) { order: 5; margin-top: calc(var(--m) * 40); }
+  .srv__item:nth-child(1) { order: 2; }
+  .srv__item:nth-child(2) { order: 4; }
+  .srv__item:nth-child(3) { order: 6; }
+  .srv__item { position: static; width: auto; margin-top: calc(var(--m) * 20); transform: none !important; opacity: 1 !important; transition: none !important; }
+  .srv__head { grid-template-columns: calc(var(--m) * 62.33) auto; font-size: calc(var(--m) * 20); }
+  .srv__name { white-space: normal; }
+  .srv__bodyin { padding: calc(var(--m) * 16) 0 0 calc(var(--m) * 62.33); opacity: 1 !important; transform: none !important; pointer-events: auto; transition: none !important; }
+  .srv__bodyin p, .srv__specs { font-size: calc(var(--m) * 14); }
+
+  .price { padding: calc(var(--m) * 60) var(--page-pad) 0; }
+  .price__label { font-size: calc(var(--m) * 10); }
+  .price__tabs { flex-wrap: wrap; justify-content: flex-start; gap: calc(var(--m) * 10) calc(var(--m) * 20); margin-top: calc(var(--m) * 20); }   /* вкладки в две строки — всё видно */
+  .price__tab { padding-bottom: calc(var(--m) * 4); font-size: calc(var(--m) * 16); border-bottom: 1px solid transparent; }
+  .price__tab.is-active { border-bottom-color: #000; }   /* вкладки в две строки: подчёркнут сам выбранный пункт */
+  .price__line { display: none; }
+  .price__panels { margin-top: calc(var(--m) * 24); }
+  .price__row { gap: calc(var(--m) * 16); padding: calc(var(--m) * 14) 0; }
+  .price__name { font-size: calc(var(--m) * 18); }
+  .price__cost { font-size: calc(var(--m) * 14); }
+
+  .pig { padding: calc(var(--m) * 60) var(--page-pad) 0; }
+  .pig__label { font-size: calc(var(--m) * 10); }
+  .pig__title { font-size: calc(var(--m) * 24); }
+  .pig__text { margin-top: calc(var(--m) * 24); width: auto; font-size: calc(var(--m) * 14); }
+  .pig__photo { margin-top: calc(var(--m) * 32); height: calc(var(--m) * 260); }
+
+  .tone { padding: calc(var(--m) * 40) var(--page-pad) calc(var(--m) * 60); }
+  .tone__pic { width: calc(var(--m) * 169); height: calc(var(--m) * 200); }
+  .tone__text { margin-top: calc(var(--m) * 24); text-indent: calc(var(--m) * 62.33); font-size: calc(var(--m) * 24); }
+
+  .steps { padding: calc(var(--m) * 60) var(--page-pad); }
+  .steps__label { font-size: calc(var(--m) * 10); }
+  .steps__title { font-size: calc(var(--m) * 24); }
+  .steps__line { margin-top: calc(var(--m) * 24); }
+  .steps__list { margin-top: calc(var(--m) * 24); }
+  .steps__pic { height: calc(var(--m) * 254); }
+  .steps__head { margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 20); }
+  .steps__num { width: calc(var(--m) * 62.33); }
+  .steps__text { max-width: none; margin: calc(var(--m) * 16) 0 0 calc(var(--m) * 62.33); font-size: calc(var(--m) * 14); }
+
+  .old { padding: calc(var(--m) * 60) var(--page-pad); }
+  .old__label { font-size: calc(var(--m) * 10); }
+  .old__title { font-size: calc(var(--m) * 24); }
+  .old__title br { display: none; }
+  .old__text { margin-top: calc(var(--m) * 24); width: auto; font-size: calc(var(--m) * 14); }
+  .old__fig { margin-top: calc(var(--m) * 32); }
+  .old__pics { gap: calc(var(--m) * 12); height: calc(var(--m) * 230); }
+  .old__cap { margin-top: calc(var(--m) * 10); font-size: calc(var(--m) * 12); }
+}
+
+/* ================= ОБУЧЕНИЕ: планшет ================= */
+@media (max-width: 1099px) {
+  .edu-hero { height: calc(100vh + var(--t) * 400); height: calc(100svh + var(--t) * 400); }
+  .edu-hero__pin { top: 0; height: 100vh; height: 100svh; }
+  .edu-hero__media { top: 0; bottom: auto; height: calc(100% + var(--t) * 30); }
+  .edu-hero__media::before { height: calc(var(--t) * 60); }
+  .edu-hero__words { top: 50%; transform: translateY(-50%); font-size: calc(var(--t) * 36); }
+  .edu-hero__words span, .edu-hero__lead { text-shadow: 0 0 calc(var(--t) * 60) rgba(0, 0, 0, .6); }
+  .edu-hero__words--blur { filter: blur(calc(var(--t) * 6)); }
+  .edu-hero__text { left: var(--page-pad); right: var(--page-pad); width: auto; bottom: calc(var(--t) * 60); }
+  .edu-hero__lead { font-size: calc(var(--t) * 26); line-height: 1.1; text-indent: calc(var(--t) * 93.5); }
+
+  .edu-quote { padding: calc(var(--t) * 90) var(--page-pad); }
+  .edu-quote__text { font-size: calc(var(--t) * 30); line-height: 1.05; }
+  .edu-quote__text br { display: none; }
+  .edu-quote__pic { width: calc(var(--t) * 167); height: calc(var(--t) * 228); margin-top: calc(var(--t) * 32); }
+
+  .teach { flex-direction: column; align-items: stretch; padding: 0 var(--page-pad) calc(var(--t) * 90); }
+  .teach__info { width: auto; }
+  .teach__label { font-size: calc(var(--t) * 12); }
+  .teach__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); line-height: 1.05; }
+  .teach__text { margin-top: calc(var(--t) * 32); max-width: calc(var(--t) * 541); font-size: calc(var(--t) * 16); }
+  .teach__btn { height: calc(var(--t) * 42); margin-top: calc(var(--t) * 32); font-size: calc(var(--t) * 15); }
+  .teach__photo { width: 100%; height: calc(var(--t) * 860); margin-top: calc(var(--t) * 40); }
+
+  .st__label { margin-bottom: calc(var(--t) * 32); font-size: calc(var(--t) * 12); }
+  /* Планшет: этапы друг под другом (фото, под ним текст), без закрепления. Так фото всегда видно целиком,
+     на любом экране, в том числе в горизонтальном положении. */
+  .st__track { height: auto !important; }
+  .st__pin { position: static; padding-top: 0; }
+  .st__stage { display: flex; flex-direction: column; height: auto !important; padding: 0 var(--page-pad); }
+  .st__photos, .st__strip, .st__list { display: contents; }
+  .st__strip img { width: 100%; height: calc(var(--t) * 480); }
+  .st__strip img:nth-child(1) { order: 1; }
+  .st__strip img:nth-child(2) { order: 3; margin-top: calc(var(--t) * 64); }
+  .st__strip img:nth-child(3) { order: 5; margin-top: calc(var(--t) * 64); }
+  .st__item:nth-child(1) { order: 2; }
+  .st__item:nth-child(2) { order: 4; }
+  .st__item:nth-child(3) { order: 6; }
+  .st__item { position: static; width: auto; margin-top: calc(var(--t) * 24); transform: none !important; opacity: 1 !important; transition: none !important; }
+  .st__head { grid-template-columns: calc(var(--t) * 93.5) auto; font-size: calc(var(--t) * 24); line-height: 1.2; }
+  .st__bodyin { padding: calc(var(--t) * 16) calc(var(--t) * 167) 0 calc(var(--t) * 93.5); opacity: 1 !important; transform: none !important; transition: none !important; }
+  .st__bodyin p, .st__specs { font-size: calc(var(--t) * 14); }
+  .st__lead { margin-top: calc(var(--t) * 12) !important; }
+  .st__specs { margin-top: calc(var(--t) * 8); padding-left: 0; }
+  .st__end { height: calc(var(--t) * 90); }
+
+  .who { padding: 0 var(--page-pad) calc(var(--t) * 90); }
+  .who__label { font-size: calc(var(--t) * 12); }
+  .who__grid { gap: var(--page-pad); margin-top: calc(var(--t) * 24); }
+  .who__card { padding: calc(var(--t) * 20) 0; }
+  .who__card--dark { padding: calc(var(--t) * 20); }
+  .who__title { font-size: calc(var(--t) * 24); line-height: 1.15; }
+  .who__lead, .who__list, .who__outro { font-size: calc(var(--t) * 14); }
+  .who__lead { margin-top: calc(var(--t) * 24); max-width: none; }
+  .who__list { margin-top: calc(var(--t) * 16); }
+  .who__outro { margin: calc(var(--t) * 16) 0 calc(var(--t) * 40); }
+  .who__btn { height: calc(var(--t) * 42); font-size: calc(var(--t) * 15); }
+
+  .prc { padding: 0 var(--page-pad) calc(var(--t) * 90); }
+  .prc__label { font-size: calc(var(--t) * 12); }
+  .prc__grid { flex-wrap: wrap; gap: var(--page-pad); margin-top: calc(var(--t) * 32); }
+  .prc__big { width: calc(var(--t) * 447); height: calc(var(--t) * 630); }
+  .prc__side { position: static; width: calc(var(--t) * 261); }
+  .prc__pic { width: 100%; height: calc(var(--t) * 372); }
+  .prc__cap { margin-top: calc(var(--t) * 12); font-size: calc(var(--t) * 14); }
+  .prc__btn { position: static; width: 100%; height: calc(var(--t) * 42); margin-top: calc(var(--t) * 12); font-size: calc(var(--t) * 15); text-transform: uppercase; }
+
+  .faq__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); }
+}
+
+/* ================= ОБУЧЕНИЕ: телефон ================= */
+@media (max-width: 599px) {
+  .edu-hero { height: calc(100vh + var(--m) * 300); height: calc(100svh + var(--m) * 300); }
+  .edu-hero__words { display: block; top: auto; bottom: calc(var(--m) * 150); transform: none; font-size: calc(var(--m) * 30); line-height: 1.15; white-space: normal; }
+  .edu-hero__words span { display: block; justify-self: start; }
+  .edu-hero__text { bottom: calc(var(--m) * 40); }
+  .edu-hero__lead { font-size: calc(var(--m) * 20); text-indent: calc(var(--m) * 62.33); }
+
+  .edu-quote { padding: calc(var(--m) * 60) var(--page-pad); }
+  .edu-quote__text { font-size: calc(var(--m) * 24); line-height: 1.08; }
+  .edu-quote__pic { width: calc(var(--m) * 120); height: calc(var(--m) * 164); margin-top: calc(var(--m) * 24); }
+
+  .teach { padding: 0 var(--page-pad) calc(var(--m) * 60); }
+  .teach__label { font-size: calc(var(--m) * 10); }
+  .teach__title { font-size: calc(var(--m) * 24); white-space: normal; }
+  .teach__text { margin-top: calc(var(--m) * 24); max-width: none; font-size: calc(var(--m) * 14); }
+  .teach__btn { height: calc(var(--m) * 46); margin-top: calc(var(--m) * 24); font-size: calc(var(--m) * 16); }
+  .teach__photo { height: calc(var(--m) * 477); margin-top: calc(var(--m) * 32); }
+
+  .st__label { margin-bottom: calc(var(--m) * 24); font-size: calc(var(--m) * 10); }
+  .st__track { height: auto !important; }
+  .st__pin { position: static; padding-top: 0; }
+  .st__stage { display: flex; flex-direction: column; height: auto !important; padding: 0 var(--page-pad); }
+  .st__photos, .st__strip, .st__list { display: contents; }
+  .st__strip img { width: 100%; height: calc(var(--m) * 376); }
+  .st__strip img:nth-child(1) { order: 1; }
+  .st__strip img:nth-child(2) { order: 3; margin-top: calc(var(--m) * 40); }
+  .st__strip img:nth-child(3) { order: 5; margin-top: calc(var(--m) * 40); }
+  .st__item:nth-child(1) { order: 2; }
+  .st__item:nth-child(2) { order: 4; }
+  .st__item:nth-child(3) { order: 6; }
+  .st__item { position: static; width: auto; margin-top: calc(var(--m) * 20); transform: none !important; opacity: 1 !important; transition: none !important; }
+  .st__head { grid-template-columns: calc(var(--m) * 62.33) auto; font-size: calc(var(--m) * 20); }
+  .st__name { white-space: normal; }
+  .st__bodyin { padding: calc(var(--m) * 16) 0 0 calc(var(--m) * 62.33); opacity: 1 !important; transform: none !important; transition: none !important; }
+  .st__bodyin p, .st__specs { font-size: calc(var(--m) * 14); }
+  .st__end { height: calc(var(--m) * 60); }
+
+  .who { padding: 0 var(--page-pad) calc(var(--m) * 60); }
+  .who__label { font-size: calc(var(--m) * 10); }
+  .who__grid { grid-template-columns: 100%; gap: calc(var(--m) * 24); margin-top: calc(var(--m) * 20); }
+  .who__card { padding: 0; }
+  .who__card--dark { padding: calc(var(--m) * 20) calc(var(--m) * 16); }
+  .who__title { font-size: calc(var(--m) * 20); }
+  .who__lead, .who__list, .who__outro { font-size: calc(var(--m) * 14); }
+  .who__lead { margin-top: calc(var(--m) * 20); }
+  .who__list { margin-top: calc(var(--m) * 14); }
+  .who__outro { margin: calc(var(--m) * 14) 0 calc(var(--m) * 24); }
+  .who__btn { height: calc(var(--m) * 46); font-size: calc(var(--m) * 16); }
+
+  .prc { padding: 0 var(--page-pad) calc(var(--m) * 60); }
+  .prc__label { font-size: calc(var(--m) * 10); }
+  .prc__grid { gap: calc(var(--m) * 16); margin-top: calc(var(--m) * 24); }
+  .prc__big { width: 100%; height: calc(var(--m) * 477); }
+  .prc__side { width: calc(var(--m) * 169); margin-left: auto; }
+  .prc__pic { height: calc(var(--m) * 241); }
+  .prc__cap { margin-top: calc(var(--m) * 10); font-size: calc(var(--m) * 12); }
+  .prc__btn { height: calc(var(--m) * 46); margin-top: calc(var(--m) * 8); font-size: calc(var(--m) * 16); }
+
+  .faq__title { font-size: calc(var(--m) * 24); }
+}
+
+/* ================= УХОД (care.html): планшет ================= */
+@media (max-width: 1099px) {
+  main .care { display: flex; flex-direction: column; padding: calc(var(--t) * 60) var(--page-pad) calc(var(--t) * 90); }
+  main .care__head { order: 1; margin-bottom: calc(var(--t) * 32); }
+  main .care__label { font-size: calc(var(--t) * 12); }
+  main .care__title { margin-top: calc(var(--t) * 6); font-size: calc(var(--t) * 30); line-height: 1.05; }
+  main .care__pic { order: 2; width: 100%; height: calc(var(--t) * 767); margin-bottom: calc(var(--t) * 60); }
+  main .care__main { order: 3; width: calc(var(--t) * 541); }
+  main .care__sec + .care__sec { margin-top: calc(var(--t) * 60); }
+  main .care__h { margin-bottom: calc(var(--t) * 24); font-size: calc(var(--t) * 24); }
+  main .care__intro, main .care__text { font-size: calc(var(--t) * 16); }
+  main .care__text p + p { margin-top: calc(var(--t) * 16); }
+  main .care__list li + li { margin-top: calc(var(--t) * 8); }
+  main .care__dl li + li { margin-top: calc(var(--t) * 32); }
+  main .care__dl span { font-size: calc(var(--t) * 24); }
+  main .care__dl-ico { width: calc(var(--t) * 24); height: calc(var(--t) * 24); }
+}
+
+/* ================= УХОД (care.html): телефон ================= */
+@media (max-width: 599px) {
+  main .care { padding: calc(var(--m) * 40) var(--page-pad) calc(var(--m) * 60); }
+  main .care__head { margin-bottom: calc(var(--m) * 24); }
+  main .care__label { font-size: calc(var(--m) * 10); }
+  main .care__title { font-size: calc(var(--m) * 24); }
+  main .care__title br { display: none; }
+  main .care__pic { height: calc(var(--m) * 477); margin-bottom: calc(var(--m) * 40); }
+  main .care__main { width: auto; }
+  main .care__sec + .care__sec { margin-top: calc(var(--m) * 40); }
+  main .care__h { margin-bottom: calc(var(--m) * 16); font-size: calc(var(--m) * 20); }
+  main .care__intro, main .care__text { font-size: calc(var(--m) * 14); }
+  main .care__text p + p { margin-top: calc(var(--m) * 12); }
+  main .care__dl li + li { margin-top: calc(var(--m) * 24); }
+  main .care__dl span { font-size: calc(var(--m) * 20); }
+  main .care__dl-ico { width: calc(var(--m) * 20); height: calc(var(--m) * 20); }
+}

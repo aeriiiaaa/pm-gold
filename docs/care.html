@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Уход после процедуры — RM Gold by Elena Tkachenko</title>
+  <style>
+/* ---------- Шрифты ---------- */
+@font-face {
+  font-family: "Cousine";
+  src: url("assets/fonts/fonts-01.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cousine";
+  src: url("assets/fonts/fonts-02.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Знак рубля: в Cousine его нет, поэтому ₽ нарисован отдельно в том же стиле (подключается только для ₽) */
+@font-face {
+  font-family: "Cousine";
+  src: url("assets/fonts/fonts-03.ttf") format("truetype");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+20BD;
+}
+/* TT Ramillas (вариативный, ось веса 200–900). Для слов используем 300 = Light. */
+@font-face {
+  font-family: "Ramillas";
+  src: url("assets/fonts/fonts-04.woff2") format("woff2");
+  font-weight: 200 900; font-display: swap;
+}
+/* Запасной шрифт для заголовочных слов */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/fonts-05.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/fonts-06.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Переменные ---------- */
+:root {
+  --gold: #A48A56;
+  --u: calc(100vw / 1440);
+  --page-pad: calc(var(--u) * 20);
+  --bw: max(1px, calc(var(--u) * 1));
+  --font-ui: "Cousine", "Courier New", monospace;
+  --font-display: "Ramillas", "Cormorant Garamond", Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #fff;
+  color: #000;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 16);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Меню: как на главной при прокрутке, здесь всегда закреплено ---------- */
+.menu {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  height: calc(var(--u) * 115);
+  padding: var(--page-pad);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  pointer-events: none;                  /* сама полоса не ловит клики — только видимые пункты */
+}
+/* Как на главной: листаем вниз — меню прячется, листаем вверх — появляется.
+   Пункты появляются сразу, белая подложка проявляется за 0.2 с; прячется всё за 0.25 с. */
+.menu::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; }
+.menu::before, .menu .header__logo, .menu .menu__nav, .menu .btn {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .06s linear;
+}
+.menu::before { transition: opacity .2s ease-out; }
+.menu.is-hidden::before, .menu.is-hidden .header__logo, .menu.is-hidden .menu__nav, .menu.is-hidden .btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.menu.is-hidden:focus-within::before, .menu.is-hidden:focus-within .header__logo,
+.menu.is-hidden:focus-within .menu__nav, .menu.is-hidden:focus-within .btn { opacity: 1; pointer-events: auto; }
+.header__logo { display: block; justify-self: start; }
+.header__logo img { display: block; width: calc(var(--u) * 167); height: calc(var(--u) * 91); }
+.menu__nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 35);
+  height: calc(var(--u) * 41);
+  white-space: nowrap;
+}
+.menu__nav a {
+  position: relative;
+  font-size: calc(var(--u) * 16);
+  line-height: calc(var(--u) * 18);
+  color: #000;
+}
+.menu__nav a::after,
+.tog::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--u) * 19.3);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+}
+.menu__nav a:hover::after,
+.menu__nav a:focus-visible::after { opacity: 1; }
+.menu__nav a:focus-visible { outline: none; }
+
+.btn {
+  display: block;
+  justify-self: end;
+  width: calc(var(--u) * 139); height: calc(var(--u) * 41);
+  border: var(--bw) solid var(--gold);
+  position: relative;
+}
+.btn__svg {
+  position: absolute;
+  top: calc(var(--bw) * -1); left: calc(var(--bw) * -1);
+  width: calc(100% + var(--bw) * 2); height: calc(100% + var(--bw) * 2);
+  display: block; overflow: visible;
+}
+.btn__text { font-family: var(--font-ui); font-size: 16px; }
+.btn__fill  { fill: var(--gold); opacity: 0; transition: opacity .3s ease; }
+.btn__label { fill: var(--gold); transition: opacity .3s ease; }
+.btn:hover .btn__fill, .btn:focus-visible .btn__fill { opacity: 1; }
+.btn:hover .btn__label, .btn:focus-visible .btn__label { opacity: 0; }
+
+/* ---------- Наши услуги ---------- */
+main { padding-top: calc(var(--u) * 115); }   /* место под меню */
+.srv-head {
+  padding: calc(var(--u) * 100) var(--page-pad) 0;   /* 100 от первого экрана (как цитата в «Обучении») */
+}
+.srv-head__label {
+  margin: 0;
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.srv-head__title {
+  margin: calc(var(--u) * 6) 0 0;          /* 6 от подписи */
+  width: calc(var(--u) * 769);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1;                          /* блок 769 × 100 — две строки */
+}
+.srv-head__title span { color: var(--gold); }
+
+/* Закреплённая часть: как «Забота в каждой детали» на главной — фото листаются прокруткой,
+   справа раскрывается пункт про текущую услугу. Точные размеры ставит скрипт. */
+/* заголовок закреплён вместе с фото — не уезжает, пока листаются фото */
+.srv__track { height: calc(100vh + var(--u) * 1500); }
+.srv__pin { position: sticky; top: calc(var(--u) * 115); }
+.srv__stage { position: relative; height: calc(var(--u) * 805); margin-top: calc(var(--u) * 32); }   /* 32 от заголовка до фото */
+.srv__photos {
+  position: absolute;
+  left: var(--page-pad); top: 0;
+  width: calc(var(--u) * 690);
+  height: 100%;
+  overflow: hidden;
+  background: #eee;
+}
+.srv__strip { height: 300%; will-change: transform; backface-visibility: hidden; }
+.srv__strip img { display: block; width: 100%; height: calc(100% / 3); object-fit: cover; }
+
+.srv__list {
+  position: absolute;
+  left: calc(var(--u) * (20 + 690 + 99));  /* 99 от фото */
+  top: 0;
+  margin: 0;
+  padding: 0 0 calc(var(--u) * 32);        /* расстояние между пунктами (его читает скрипт) */
+  list-style: none;
+}
+.srv__item {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(var(--u) * (80 + 372));
+  opacity: .3;                             /* нижние пункты — 30%, пока не раскрыты */
+}
+.srv__item.is-active { opacity: 1; }
+.srv__head {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 80) auto;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: normal;
+}
+.srv__name { white-space: nowrap; }
+.srv__bodyin {
+  padding: calc(var(--u) * 32) 0 0 calc(var(--u) * 80);   /* 32 от названия до текста */
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 10));
+  pointer-events: none;
+}
+.srv__item.is-active .srv__bodyin { opacity: 1; transform: none; pointer-events: auto; }
+.srv__list.is-ready .srv__item { transition: opacity .45s ease, transform .65s cubic-bezier(.3, 0, .2, 1); }
+.srv__list.is-ready .srv__bodyin { transition: opacity .2s ease, transform .2s ease; }
+.srv__list.is-ready .srv__item.is-active .srv__bodyin { transition: opacity .45s ease .12s, transform .6s cubic-bezier(.2, .7, .2, 1) .12s; }
+.srv__bodyin p {
+  margin: 0;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+  opacity: .8;
+}
+/* Характеристики: короткий список с тире «—», как в «Опыте и достижениях» на главной.
+   Чуть сдвинут вправо от абзаца, тире висит слева (перенос строки встаёт ровно под текст). */
+.srv__specs {
+  margin: calc(var(--u) * 24) 0 0;
+  padding: 0 0 0 calc(var(--u) * 24);
+  list-style: none;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+  opacity: .8;
+}
+.srv__specs li { padding-left: 1.16em; text-indent: -1.16em; }
+.srv__specs li + li { margin-top: calc(var(--u) * 4); }
+
+.price { padding: calc(var(--u) * 160) var(--page-pad) calc(var(--u) * 160); }   /* 160 от блока услуг */
+.price__label {
+  margin: 0;
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+/* Табы: 5 равных колонок на всю ширину, название по центру (Ramillas Light 20) */
+.price__tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: calc(var(--u) * 16);
+  margin-top: calc(var(--u) * 36);          /* 36 от подписи */
+}
+.price__tab {
+  padding: 0 0 calc(var(--u) * 9);
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.1;
+  color: #000;
+  text-align: center;
+  white-space: nowrap;
+  opacity: .3;
+  cursor: pointer;
+  transition: opacity .3s ease;
+}
+.price__tab.is-active { opacity: 1; }
+.price__tab:hover { opacity: .6; }
+.price__tab.is-active:hover { opacity: 1; }
+.price__tab:focus-visible { outline: 1px solid #000; outline-offset: calc(var(--u) * 4); }
+/* линия как в «О мастере»: серая во всю ширину, чёрный отрезок переезжает под выбранный таб */
+.price__line { position: relative; height: calc(var(--u) * 2); background: rgba(0, 0, 0, .12); }
+.price__bar {
+  position: absolute; left: 0; top: 0;
+  height: 100%;
+  background: #000;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1);
+}
+/* Строки прайса: название — Ramillas 26, цена — Cousine 16 справа, тонкая линия снизу.
+   Все вкладки лежат в одной клетке, высота — по самой длинной, поэтому при переключении ничего не прыгает. */
+.price__panels { display: grid; margin-top: calc(var(--u) * 36); }   /* 36 от линии до первой услуги */
+.price__panel {
+  grid-area: 1 / 1;
+  margin: 0; padding: 0;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+.price__panel.is-active { opacity: 1; visibility: visible; transition: opacity .35s ease .1s, visibility 0s; }
+.price__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: calc(var(--u) * 40);
+  padding: calc(var(--u) * 20) 0;           /* как вопросы в FAQ: 20 сверху и снизу */
+  border-bottom: 1px solid rgba(0, 0, 0, .15);
+}
+.price__row:first-child { padding-top: 0; }
+.price__name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 26);
+  line-height: calc(var(--u) * 31);
+}
+.price__cost {
+  flex: none;
+  font-size: calc(var(--u) * 20);         /* было 16 — цены терялись рядом с названиями */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+@media (prefers-reduced-motion: reduce) { .price__tab, .price__bar, .price__panel { transition: none; } }
+
+/* ---------- Пигменты ---------- */
+.price { padding-bottom: 0; }              /* 160 до «Пигментов» задаёт сам блок пигментов */
+.pig { padding: calc(var(--u) * 160) var(--page-pad) 0; }   /* 160 от прайса */
+.pig__label {
+  margin: 0;
+  font-size: calc(var(--u) * 12);
+  line-height: normal;
+  text-transform: uppercase;
+}
+.pig__title {
+  margin: calc(var(--u) * 6) 0 0;          /* 6 от подписи */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1;
+}
+.pig__text {
+  margin: calc(var(--u) * 36) 0 0;         /* 36 от заголовка */
+  width: calc(var(--u) * 453);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+}
+.pig__photo {
+  margin: calc(var(--u) * 60) calc(var(--page-pad) * -1) 0;   /* 60 от текста; до краёв экрана, без полей 20 */
+  height: calc(var(--u) * 810);            /* на всю ширину экрана, 16 : 9 */
+  overflow: hidden;
+  background: #eee;
+}
+.pig__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+
+/* Под фото: картинка с дымкой пигмента слева и крупный текст справа (как «Философия» на главной) */
+.tone {
+  display: flex;
+  align-items: flex-start;
+  padding: calc(var(--u) * 80) var(--page-pad) calc(var(--u) * 100);   /* 80 от фото; 100 от картинки до тёмного блока */
+}
+.tone__pic {
+  flex: none;
+  overflow: hidden;
+  width: calc(var(--u) * 217);
+  height: calc(var(--u) * 261);
+  margin: 0;
+}
+.tone__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; mix-blend-mode: multiply; transform: scale(1.2); transform-origin: 50% 82%; }   /* чуть ближе, как в макете */   /* белый фон картинки сливается со страницей */
+.tone__text {
+  margin: 0 0 0 calc(var(--u) * (493 - 20 - 217));   /* текст с 7-й колонки сетки (493) */
+  text-indent: calc(var(--u) * 316);                   /* первая строка — с 11-й колонки (809) */
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 35);
+  line-height: 1.18;
+}
+.tone__text span { color: var(--gold); }
+
+/* ---------- Этапы работы (тёмный блок, как «Наши преимущества» на главной) ---------- */
+.steps { background: #000; color: #fff; padding: calc(var(--u) * 100) var(--page-pad) calc(var(--u) * 100); }   /* 100 сверху; 100 от последней строки текста до конца блока */
+.steps__label { margin: 0; font-size: calc(var(--u) * 12); line-height: normal; text-transform: uppercase; }
+.steps__title { margin: calc(var(--u) * 6) 0 0; font-family: var(--font-display); font-weight: 300; font-size: calc(var(--u) * 50); line-height: 1.01; }
+/* линия-прогресс: белая полоса непрерывно растёт через все три этапа */
+.steps__line { position: relative; height: calc(var(--u) * 3); margin-top: calc(var(--u) * 32); background: rgba(255, 255, 255, .2); }
+.steps__bar { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--page-pad);
+  margin: calc(var(--u) * 32) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps__pic { position: relative; height: calc(var(--u) * 322); overflow: hidden; }
+.steps__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.steps__pic::after { content: ""; position: absolute; inset: 0; background: #000; opacity: .7; transition: opacity .25s ease; }
+.steps__head {
+  display: flex;
+  margin-top: calc(var(--u) * 24);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.1;
+  color: rgba(255, 255, 255, .3);
+  transition: color .25s ease;
+}
+.steps__num { flex: none; width: calc(var(--u) * 78); }
+.steps__text {
+  max-width: calc(var(--u) * 272);                      /* как в «Наших преимуществах» */
+  margin: calc(var(--u) * 24) 0 0 calc(var(--u) * 78);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.steps__item.is-active .steps__pic::after { opacity: 0; }
+.steps__item.is-active .steps__head { color: #fff; }
+.steps__item.is-active .steps__text { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .steps__pic::after, .steps__head, .steps__text { transition: none; } }
+
+/* ---------- Старый татуаж: текст слева, коллаж из двух фото справа ---------- */
+.old {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: calc(var(--u) * 100) var(--page-pad);   /* 100 от тёмного блока; 100 до подвала */
+  background: #fff;
+}
+.old__label { margin: 0; font-size: calc(var(--u) * 12); line-height: normal; text-transform: uppercase; }
+.old__title {
+  margin: calc(var(--u) * 6) 0 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: 1.01;
+}
+.old__text {
+  margin: calc(var(--u) * 32) 0 0;
+  width: calc(var(--u) * 440);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+}
+/* коллаж 532 × 699: сверху «до» (старый татуаж), снизу — после удаления */
+.old__fig { flex: none; width: calc(var(--u) * 532); margin: 0; }
+.old__pics { display: flex; flex-direction: column; height: calc(var(--u) * 699); }
+.old__pics img { display: block; width: 100%; height: 50%; object-fit: cover; object-position: 50% 45%; }
+/* подпись под коллажем — как подписи под фото на главной: Cousine 14, 11 от фото */
+.old__cap {
+  margin-top: calc(var(--u) * 11);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+}
+.old__cap p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .srv__item, .srv__bodyin, .btn__fill, .btn__label { transition: none !important; }
+}
+/* ---------- Футер (чёрный) ---------- */
+.ftr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--page-pad);               /* 20 со всех сторон */
+  background: #000;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: calc(var(--u) * 14);
+  line-height: calc(var(--u) * 22);
+}
+.ftr a { transition: opacity .3s ease; }
+.ftr a:hover, .ftr a:focus-visible { opacity: .6; outline: none; }
+.ftr__top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: calc(var(--u) * 140);       /* высота верхней части футера */
+}
+.ftr__nav {                               /* меню в две колонки, между колонками 67 */
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  column-gap: calc(var(--u) * 67);
+  justify-content: start;
+}
+.ftr__logo {                              /* логотип сверху, по центру — весь логотип целиком (по видимой части) */
+  position: absolute;
+  left: 50%; top: var(--page-pad);
+  transform: translateX(-47.6%);          /* справа в файле логотипа пустое поле, центрируем по видимой части */
+}
+.ftr__logo img { display: block; height: calc(var(--u) * 110); width: auto; }
+.ftr__contacts { margin: 0; text-align: right; font-style: normal; }
+.ftr__contacts p { margin: 0; }
+.ftr__bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin-top: calc(var(--u) * 58);        /* нижняя строка — у низа футера */
+}
+.ftr__bottom > :nth-child(2) { text-align: center; }
+.ftr__bottom > :nth-child(3) { text-align: right; }
+@media (prefers-reduced-motion: reduce) { .ftr a { transition: none; } }
+  
+/* Наборный текст на всём сайте — как в «О мастере» и FAQ: Cousine 15, межстрочный 120%, межбуквенный −2% */
+.srv__bodyin p, .srv__specs, .pig__text, .steps__text, .old__text { font-size: calc(var(--u) * 15); }
+/* подписи под фото — тем же набором, но на ступень мельче основного текста (13 при тексте 15) */
+.old__cap { font-size: calc(var(--u) * 13); line-height: 1.2; letter-spacing: -0.02em; word-spacing: -0.2em; }
+
+/* ---------- Первый экран «Услуг»: как в «Обучении» ---------- */
+.srv-hero { margin-top: calc(var(--u) * -115); }   /* с самого верха страницы, под меню */
+.srv-hero {
+  position: relative;
+  height: calc(max(var(--u) * 905, 100vh) + var(--u) * 560);   /* первый экран + путь прокрутки, пока идёт анимация (короче — текст не «зависает») */
+  background: #e6e3df;   /* светлое фото: фон — цвет его стены */
+}
+/* экран закреплён, пока листаем: фото медленно уезжает вверх, слова размываются, справа проявляется текст */
+.srv-hero__pin {
+  position: sticky;
+  top: min(0px, calc(100vh - var(--u) * 905));   /* на низком экране закрепляем по низу, чтобы текст был виден */
+  height: max(calc(var(--u) * 905), 100vh);       /* на узком высоком экране — во всю высоту, без полосы снизу */
+  background: #e6e3df;
+  overflow: hidden;
+}
+.srv-hero__media { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + var(--u) * 50); will-change: transform; }   /* фото всегда на весь экран (на узком/высоком окне увеличивается), +50 — запас на сдвиг */
+.srv-hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.srv-hero__img--blur { position: absolute; left: 0; top: 0; opacity: 0; will-change: opacity; }   /* размытая копия: при прокрутке фото мягко размывается, без черноты (как на odyssee.com.au) */
+
+.srv-hero__shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }   /* при прокрутке фото темнеет — белый текст читается */
+.srv-hero__text {
+  position: absolute;
+  left: calc(var(--u) * 730);          /* с 10-й колонки */
+  width: calc(var(--u) * 611);         /* до конца 17-й колонки */
+  bottom: calc(var(--u) * 80);   /* конечное место — внизу экрана, 80 от низа (как было раньше) */
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  pointer-events: none;
+  will-change: transform;
+}
+.srv-hero__lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 35);
+  line-height: 1;
+  text-indent: calc(var(--u) * 157.78);   /* красная строка на 2 колонки, как в референсе */
+}
+.srv-hero__lead { opacity: 0; will-change: opacity; }
+.srv-hero__lead { text-shadow: 0 0 calc(var(--u) * 116) rgba(0, 0, 0, 0.77); }   /* та же мягкая тень, что у слов */
+@media (prefers-reduced-motion: reduce) {
+  .srv-hero { height: calc(var(--u) * 905); }
+  .srv-hero__lead { opacity: 1; }
+}
+.srv-hero__words {
+  position: absolute;
+  left: var(--page-pad); right: var(--page-pad);
+  top: calc(100% - var(--u) * 905 + var(--u) * 437);   /* 437 от верха фото — как «Улучшать. Вдохновлять. Удивлять.» на главной */
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: calc(var(--u) * 50);
+  line-height: normal;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.srv-hero__words span { text-shadow: 0 0 calc(var(--u) * 116) rgba(0, 0, 0, 0.77); }   /* белые слова с мягкой тенью — как на первом экране главной */
+/* размытие слов при прокрутке: две копии — чёткая и заранее размытая, меняется только прозрачность (так не тормозит) */
+.srv-hero__words { will-change: opacity; }
+.srv-hero__words--blur { filter: blur(calc(var(--u) * 8)); opacity: 0; }
+.menu.is-over::before { opacity: 0; }                       /* над первым экраном подложки нет */
+.menu.is-over .menu__nav a { color: #fff; text-shadow: 0 0 calc(var(--u) * 116) rgba(0, 0, 0, 0.77); }   /* как у «Улучшать. Вдохновлять. Удивлять.» */   /* пункты белые, как на главной; на светлом фото — мягкая тень у самих букв, фото не затемняем */
+/* как на главной: поверх фото лёгкое затемнение 2% */
+.srv-hero__overlay { position: absolute; inset: 0; pointer-events: none; background: rgba(0, 0, 0, 0.02); }
+.menu .menu__nav a { transition: color .3s ease; }
+
+/* ---------- Уход после процедуры: как блок «О мастере» — заголовок сверху, фото по центру, текст справа ---------- */
+.care {                                   /* заголовок страницы, ниже: слева текст (заголовки разделов над текстом), справа фото */
+  display: grid;
+  grid-template-columns: calc(var(--u) * 690) 1fr;
+  align-items: start;
+  padding: calc(var(--u) * 81) var(--page-pad) calc(var(--u) * 160);
+}
+.care__head { grid-column: 1; grid-row: 1; margin-bottom: calc(var(--u) * 32); }   /* заголовок → текст 32, как везде */
+.care__label { margin: 0; font-size: calc(var(--u) * 12); line-height: normal; text-transform: uppercase; }
+.care__title { margin: calc(var(--u) * 6) 0 0; font-family: var(--font-display); font-weight: 300; font-size: calc(var(--u) * 50); line-height: 1; }
+.care__title span { color: var(--gold); }
+
+.care__main { grid-column: 1; grid-row: 2; width: calc(var(--u) * 453); }
+.care__sec + .care__sec { margin-top: calc(var(--u) * 60); }
+.care__h { margin: 0 0 calc(var(--u) * 32); font-family: var(--font-display); font-weight: 300; font-size: calc(var(--u) * 22); line-height: 1.1; letter-spacing: 0; word-spacing: 0; }   /* заголовок раздела сверху, текст под ним */
+.care__intro { margin: 0; font-size: calc(var(--u) * 15); line-height: 1.2; letter-spacing: -0.02em; word-spacing: -0.2em; }
+.care__text { font-size: calc(var(--u) * 15); line-height: 1.2; letter-spacing: -0.02em; word-spacing: -0.2em; }
+.care__text p { margin: 0; }
+.care__text p + p { margin-top: calc(var(--u) * 16); }
+.care__list { margin: 0; padding: 0; list-style: none; }   /* пункты с тире, как в «Услугах» */
+.care__list li { padding-left: 1.16em; text-indent: -1.16em; }
+.care__list li + li { margin-top: calc(var(--u) * 8); }
+.care__dl { margin: 0; padding: 0; list-style: none; }   /* памятки: название в две строки, стрелка ↗ справа */
+.care__dl li + li { margin-top: calc(var(--u) * 36); }
+.care__dl a { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--u) * 20); color: #000; text-decoration: none; }
+.care__dl span { font-family: var(--font-display); font-weight: 300; font-size: calc(var(--u) * 22); line-height: 1.1; letter-spacing: 0; word-spacing: 0; }
+.care__dl-ico { flex: none; width: calc(var(--u) * 24); height: calc(var(--u) * 24); transition: transform .25s ease; }
+.care__dl a:hover .care__dl-ico, .care__dl a:focus-visible .care__dl-ico { transform: translate(calc(var(--u) * 3), calc(var(--u) * -3)); }
+.care__dl a:focus-visible { outline: none; }
+.care__pic { grid-column: 2; grid-row: 1 / 3; justify-self: end; width: calc(var(--u) * 690); height: calc(var(--u) * 862); margin: 0; overflow: hidden; }   /* ширина 690 (9 колонок, с 10-й), верх — на уровне подписи «Памятка после процедуры», 4:5 */
+.care__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>
+<link rel="stylesheet" href="assets/tablet.css">
+  <link rel="stylesheet" href="assets/booking.css">
+</head>
+<body id="top">
+
+  <header class="menu">
+    <a class="header__logo" href="index.html" aria-label="RM Gold by Elena Tkachenko — на главную">
+      <img src="assets/img/img-01.svg" alt="RM Gold by Elena Tkachenko" width="167" height="91">
+    </a>
+    <nav class="menu__nav" aria-label="Основное меню">
+      <a href="index.html#master">О мастере</a>
+      <a href="portfolio.html">Портфолио</a>
+      <a href="services.html">Услуги</a>
+      <a href="education.html">Обучение</a>
+      <a href="care.html" aria-current="page">Уход после процедуры</a>
+    </nav>
+    <a class="btn" href="index.html#booking" aria-label="Записаться">
+      <svg class="btn__svg" width="139" height="41" viewBox="0 0 139 41" aria-hidden="true">
+        <defs>
+          <mask id="btn-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="139" height="41">
+            <rect width="139" height="41" fill="#fff"/>
+            <text class="btn__text" x="69.5" y="21" text-anchor="middle" dominant-baseline="central" fill="#000">ЗАПИСАТЬСЯ</text>
+          </mask>
+        </defs>
+        <rect class="btn__fill" width="139" height="41" mask="url(#btn-hole)"/>
+        <text class="btn__text btn__label" x="69.5" y="21" text-anchor="middle" dominant-baseline="central">ЗАПИСАТЬСЯ</text>
+      </svg>
+    </a>
+  </header>
+
+  <main class="pad-top">
+    <section class="care">
+      <div class="care__head">
+        <p class="care__label">Памятка после процедуры</p>
+        <h1 class="care__title">Уход, который помогает <br><span>сохранить результат</span></h1>
+      </div>
+
+      <div class="care__main">
+        <div class="care__sec" id="care-heal">
+          <p class="care__intro">Перманентный макияж&nbsp;— это небольшая травма кожи, и&nbsp;в&nbsp;первые недели она заживает и&nbsp;восстанавливается. От&nbsp;того, как вы&nbsp;будете ухаживать за&nbsp;ней в&nbsp;это время, зависит, насколько ровно ляжет цвет и&nbsp;как долго продержится результат. Вот несколько простых правил, которые важно соблюдать, пока кожа заживает, в&nbsp;среднем&nbsp;4&nbsp;недели.</p>
+        </div>
+        <div class="care__sec care__text" id="care-rules">
+          <h2 class="care__h">Общие рекомендации</h2>
+          <ul class="care__list"><li>—&nbsp;Не&nbsp;трогайте корочки. Они сходят сами в&nbsp;течение&nbsp;<span style="white-space:nowrap">5–10</span>&nbsp;дней.</li><li>—&nbsp;Берегите кожу от&nbsp;воды, пара и&nbsp;солнца. Не&nbsp;посещайте баню, сауну, бассейн и&nbsp;солярий и&nbsp;не&nbsp;принимайте горячие ванны. Не&nbsp;загорайте, а&nbsp;после заживления защищайте перманент кремом с&nbsp;SPF 50+, чтобы&nbsp;цвет&nbsp;оставался&nbsp;ярким.</li><li>—&nbsp;Не&nbsp;наносите косметику на&nbsp;зону процедуры, пока&nbsp;кожа&nbsp;не&nbsp;заживёт.</li></ul>
+        </div>
+        <div class="care__sec care__text" id="care-kit">
+          <h2 class="care__h">Уходовый набор</h2>
+          <p>После перманента губ каждая клиентка получает в&nbsp;подарок уходовый набор и&nbsp;памятку. В&nbsp;набор входит заживляющий вазелин с&nbsp;витаминами A&nbsp;и&nbsp;D, который ускоряет восстановление кожи и&nbsp;не&nbsp;даёт&nbsp;губам&nbsp;пересыхать.</p>
+        </div>
+        <div class="care__sec care__text" id="care-corr">
+          <h2 class="care__h">Коррекция</h2>
+          <p>Коррекцию проводят через <span style="white-space:nowrap">30–45</span>&nbsp;дней после первой процедуры, когда кожа полностью восстанавливается и&nbsp;становится виден итоговый цвет.</p>
+          <p>Чтобы понять, пора ли&nbsp;на&nbsp;коррекцию, посмотрите на&nbsp;зону при дневном свете: если цвет где-то&nbsp;светлее, есть небольшие пробелы или хочется сделать оттенок чуть насыщеннее, значит, самое время записаться. А&nbsp;если сомневаетесь, пришлите мне фото, и&nbsp;я&nbsp;подскажу.</p>
+        </div>
+        <div class="care__sec" id="care-docs">
+          <ul class="care__dl">
+            <li><a href="assets/img/care-recommendations.jpeg" download="Рекомендации-по-уходу-ПМ.jpeg"><span>Рекомендации по&nbsp;уходу<br>после ПМ губ/бровей/век</span><svg class="care__dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="care__pic"><img src="assets/img/care-after-procedure.png" alt="Средства для ухода за кожей после процедуры"></figure>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="ftr__top">
+      <nav class="ftr__nav" aria-label="Меню в подвале">
+        <a href="index.html#master">О мастере</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="services.html">Услуги</a>
+        <a href="education.html">Обучение</a>
+        <a href="care.html">Уход после процедуры</a>
+      </nav>
+      <address class="ftr__contacts">
+        <p>Адрес: г.&nbsp;Москва, Электролитный&nbsp;проезд,&nbsp;5Б</p>
+        <p>Телефон/<a href="https://wa.me/79263559829" target="_blank" rel="noopener">Whatsapp</a>: <a href="tel:+79263559829">+7(926)355-98-29</a></p>
+        <p>Telegram: <a href="https://t.me/pmtkachenko" target="_blank" rel="noopener">@pmtkachenko</a></p>
+      </address>
+    </div>
+    <a class="ftr__logo" href="index.html" aria-label="RM Gold by Elena Tkachenko — на главную"><img src="assets/img/img-01.svg" alt="RM Gold by Elena Tkachenko" width="202" height="110" loading="lazy"></a>
+    <div class="ftr__bottom">
+      <span>© PM GOLD, 2026, ИП&nbsp;Ткаченко&nbsp;Елена</span>
+      <a href="#">Согласие на обработку персональных данных</a>
+      <a href="#">Политика обработки персональных данных</a>
+    </div>
+  </footer>
+
+<script>
+// Меню: листаем вниз — прячется, вверх — появляется (как на главной). В самом верху страницы — всегда видно.
+(function () {
+  var menu = document.querySelector('.menu'); if (!menu) return;
+  var last = window.scrollY, ticking = false;
+  function upd() {
+    ticking = false;
+    var y = window.scrollY, d = y - last;
+    if (y < 10) menu.classList.remove('is-hidden');
+    else if (d > 3) menu.classList.add('is-hidden');
+    else if (d < -3) menu.classList.remove('is-hidden');
+    if (Math.abs(d) > 3 || y < 10) last = y;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
+
+// Плавный скролл для колёсика мышки (как на главной); тачпад — родная прокрутка.
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPEED = 9, target = window.scrollY, cur = target, raf = 0, prev = 0;
+  function maxY() { return document.documentElement.scrollHeight - window.innerHeight; }
+  function step(now) {
+    var dt = prev ? Math.min(.05, (now - prev) / 1000) : 1 / 60; prev = now;
+    cur += (target - cur) * (1 - Math.exp(-SPEED * dt));
+    if (Math.abs(target - cur) < 0.5) cur = target;
+    window.scrollTo(0, cur);
+    if (cur !== target) raf = requestAnimationFrame(step); else { raf = 0; prev = 0; }
+  }
+  function go(y) { if (!raf) cur = window.scrollY; target = Math.max(0, Math.min(maxY(), y)); if (!raf) raf = requestAnimationFrame(step); }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; prev = 0; } target = cur = window.scrollY; }
+  function isMouseWheel(e) {
+    if (e.deltaMode !== 0) return true;
+    if (e.wheelDeltaY) return Math.abs(e.wheelDeltaY) % 120 === 0;
+    return Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY);
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (!isMouseWheel(e)) { stop(); return; }
+    e.preventDefault();
+    var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+    go((raf ? target : window.scrollY) + d);
+  }, { passive: false });
+  window.addEventListener('scroll', function () { if (!raf) target = cur = window.scrollY; }, { passive: true });
+})();
+
+</script>
+<script src="assets/tablet.js"></script>
+<script src="assets/booking.js"></script>
+</body>
+</html>
